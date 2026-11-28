@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>예약 신청 | PROSPER SNAP</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/x-icon" href="asset/favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<style>
+:root{--paper:#FBFAF8;--ink:#1F2633;--slate:#5B6472;--mist:#E8ECEF;--blush:#E3D5BC;--gold:#8A6A3E;--line:#D9DDE2;--soft:#FBF7F0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.7 Pretendard,sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all}
+a,button,input,select,textarea,label{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+header{display:flex;align-items:center;gap:20px;padding:22px 40px;max-width:1260px;margin:0 auto}
+.logo{font:500 21px Hahmlet;margin-right:auto}
+header a.back{font-size:14px;color:var(--slate);text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:14px 24px;font-weight:600;font-size:15px;border:0;cursor:pointer;text-decoration:none}
+.btn.primary{background:var(--gold);color:#fff}
+.btn.kakao{background:#FEE500;color:#191919}
+.btn.ghost{background:transparent;border:1px solid var(--ink)}
+.top{max-width:1180px;margin:0 auto;padding:30px 40px 10px}
+.top h1{font:400 38px/1.35 Hahmlet;letter-spacing:-.02em}
+.top p{color:var(--slate);margin-top:8px}
+.flow{display:flex;gap:0;margin-top:28px;list-style:none;font-size:14px;color:var(--slate)}
+.flow li{flex:1;padding:12px 0 0;border-top:2px solid var(--line)}
+.flow li.on{border-color:var(--gold);color:var(--ink);font-weight:600}
+.flow b{font:500 13px Hahmlet;color:var(--gold);margin-right:6px}
+.grid{display:grid;grid-template-columns:1fr 380px;gap:48px;max-width:1180px;margin:0 auto;padding:30px 40px 100px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:30px;margin-bottom:20px}
+.card h2{font:500 20px Hahmlet;margin-bottom:18px;display:flex;align-items:baseline;gap:10px}
+.card h2 small{font:400 13px Pretendard;color:var(--slate)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f{display:block;margin-bottom:14px}
+.f span{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.f span i{font-style:normal;color:var(--gold)}
+.f input,.f select,.f textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--paper)}
+.f textarea{min-height:96px;resize:vertical}
+.hint{font-size:13px;color:var(--slate);margin-top:-6px;margin-bottom:14px}
+/* calendar */
+.cal{border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+.cal-h{display:flex;justify-content:space-between;align-items:center;font:500 17px Hahmlet;margin-bottom:10px}
+.cal-h button{border:0;background:none;font-size:18px;cursor:pointer;padding:0 8px;color:var(--slate)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.days .w{font-size:12px;color:var(--slate);padding:4px 0}
+.days button{border:0;background:none;border-radius:8px;padding:6px 0 4px;cursor:pointer;line-height:1.2;font-size:15px}
+.days button small{display:block;font-size:10px;color:var(--slate);min-height:12px}
+.days button.few small{color:var(--gold);font-weight:600}
+.days button:disabled{color:#B8BEC6;text-decoration:line-through;cursor:not-allowed}
+.days button:disabled small{text-decoration:none}
+.days button.sel{background:var(--ink);color:#fff}.days button.sel small{color:var(--blush)}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--slate);margin-top:10px}
+/* options */
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.opts.two{grid-template-columns:repeat(2,1fr)}
+.opt{position:relative;border:1px solid var(--line);border-radius:10px;padding:13px 15px;background:#fff;cursor:pointer;display:block;font-size:14px}
+.opt input{position:absolute;opacity:0}
+.opt b{display:block;font-weight:600;font-size:15px}
+.opt span{color:var(--slate)}
+.opt:has(input:checked){border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);background:var(--soft)}
+.opt:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:2px}
+.opt:has(input:disabled){opacity:.45;cursor:not-allowed}
+.lab{font:500 15px Hahmlet;margin:6px 0 10px;color:var(--slate)}
+.agree label{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--mist);font-size:14px}
+.agree input{width:18px;height:18px;accent-color:var(--gold);margin-top:3px}
+.agree em{font-style:normal;color:var(--slate);display:block;font-size:13px}
+/* summary */
+.sum{position:sticky;top:20px;background:var(--ink);color:#fff;border-radius:12px;padding:30px}
+.sum h3{font:400 17px Hahmlet;color:#C9CED6}
+.sum .who{font:500 19px Hahmlet;margin-top:6px}
+.sum .when{font-size:14px;color:#C9CED6}
+.sum ul{list-style:none;margin:16px 0;font-size:14px;color:#C9CED6}
+.sum li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.sum .tot{display:flex;justify-content:space-between;align-items:baseline}
+.sum .tot strong{font:500 32px Hahmlet}
+.dep{background:rgba(255,255,255,.07);border-radius:8px;padding:14px 16px;margin:16px 0 20px;font-size:14px;color:#DCE0E6}
+.dep b{color:#fff}
+.sum .btn{width:100%;padding:16px;font-size:16px}
+.sum p{font-size:13px;color:#9AA3AF;margin-top:12px}
+/* done */
+.done{display:none;max-width:640px;margin:0 auto;padding:40px 24px 100px}
+body.is-done .grid,body.is-done .top{display:none}
+body.is-done .done{display:block}
+.ticket{background:#fff;border:1px solid var(--line);border-radius:6px;padding:40px 36px;position:relative;text-align:center;box-shadow:0 24px 48px -28px rgba(31,38,51,.35)}
+.ticket::before{content:"";position:absolute;inset:8px;border:1px solid var(--blush);border-radius:3px;pointer-events:none}
+.ticket .st{display:inline-block;font:600 13px Pretendard;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:3px 12px}
+.ticket h1{font:400 32px/1.4 Hahmlet;margin:16px 0 8px}
+.ticket .d{font:500 19px Hahmlet}
+.ticket dl{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;text-align:left;margin:28px auto 0;max-width:420px;font-size:15px}
+.ticket dt{color:var(--slate)}
+.pay{margin-top:24px;background:var(--soft);border-radius:10px;padding:22px;text-align:left}
+.pay h2{font:500 18px Hahmlet;margin-bottom:8px}
+.pay .acc{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:10px 0;font-weight:600}
+.pay .acc button{border:1px solid var(--ink);background:none;border-radius:999px;padding:4px 12px;font-size:13px;cursor:pointer}
+.pay p{font-size:14px;color:var(--slate)}
+.next{list-style:none;margin-top:28px;counter-reset:n;text-align:left}
+.next li{display:grid;grid-template-columns:32px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.next li::before{counter-increment:n;content:counter(n);width:28px;height:28px;border-radius:50%;border:1px solid var(--ink);display:flex;align-items:center;justify-content:center;font:500 14px Hahmlet}
+.next li.on::before{background:var(--gold);border-color:var(--gold);color:#fff}
+.next small{display:block;color:var(--slate);font-size:13px}
+.done .act{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
+.ex{font-size:12px;color:var(--slate);text-align:center;margin-top:18px}
+.bar{display:none}
+@media (max-width:760px){
+  header{padding:16px 20px}
+  .top{padding:16px 20px 0}.top h1{font-size:28px}
+  .flow{font-size:12px}.flow b{display:block}
+  .grid{grid-template-columns:1fr;gap:0;padding:20px 16px 110px}
+  .card{padding:22px 18px}.card h2{flex-direction:column;gap:0}
+  .row,.opts,.opts.two{grid-template-columns:1fr}
+  .sum{position:static}.sum .btn{display:none}
+  .done{padding:20px 16px 60px}.ticket{padding:32px 22px}.ticket h1{font-size:26px}
+  .done .act{grid-template-columns:1fr}
+  .bar{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;position:fixed;left:0;right:0;bottom:0;padding:10px 14px 14px;background:rgba(251,250,248,.96);border-top:1px solid var(--line);z-index:9}
+  .bar span{font:500 18px Hahmlet}.bar .btn{padding:13px}
+  body.is-done .bar{display:none}
+}
+</style></head><body>
+
+<header><a class="logo" href="index.html" style="text-decoration:none">프로스퍼 스냅</a><a class="back" href="index.html">← 홈으로</a></header>
+
+<div class="top">
+  <h1>예약 신청</h1>
+  <p>적어 주신 날짜에 촬영이 가능한지 확인한 뒤 예약금을 안내해 드려요. 예약금이 입금되면 예약이 확정돼요.</p>
+  <ol class="flow"><li class="on"><b>1</b>신청서 작성</li><li><b>2</b>일정 확인 · 예약금 안내</li><li><b>3</b>입금 후 예약 확정</li></ol>
+</div>
+
+<form class="grid" id="form" onsubmit="event.preventDefault();done()">
+  <div>
+    <section class="card"><h2>두 분 정보</h2>
+      <div class="row">
+        <label class="f"><span>신랑 이름 <i>*</i></span><input id="groom" placeholder="이름" required></label>
+        <label class="f"><span>신부 이름 <i>*</i></span><input id="bride" placeholder="이름" required></label>
+      </div>
+      <div class="row">
+        <label class="f"><span>대표 연락처 <i>*</i></span><input id="tel" type="tel" placeholder="010-0000-0000" required></label>
+        <label class="f"><span>카카오톡 ID</span><input placeholder="선택 사항"></label>
+      </div>
+      <p class="hint">일정 확인과 촬영 안내를 이 번호로 연락드려요.</p>
+    </section>
+
+    <section class="card"><h2>촬영 날짜와 장소 <small>지난 날짜는 고를 수 없어요</small></h2>
+      <div class="cal">
+        <div class="cal-h"><button type="button" id="prev" aria-label="이전 달">‹</button><span id="mon"></span><button type="button" id="next" aria-label="다음 달">›</button></div>
+        <div class="days" id="days"></div>
+        <div class="legend"><span id="dayPick">날짜를 눌러 골라 주세요. 촬영 가능 여부는 확인 후 바로 알려 드려요.</span></div>
+      </div>
+      <div class="row">
+        <label class="f"><span>희망 촬영 시간대 <i>*</i></span><select id="time"><option>오전</option><option>낮</option><option selected>노을 시간대</option><option>상담 후 정할게요</option></select></label>
+        <label class="f"><span>촬영 장소를 정하셨나요?</span><select id="spotMode"><option selected>네, 정했어요</option><option>추천받고 싶어요</option></select></label>
+      </div>
+      <label class="f"><span>희망 야외 촬영 장소</span><input id="place" placeholder="예: 서울숲, 올림픽공원, 하늘공원"></label>
+      <p class="hint">서울·수도권 밖에서 촬영하면 출장비가 더해져요. 장소가 아직 없으면 비워 두세요. 상담할 때 추천해 드려요.</p>
+    </section>
+
+    <section class="card"><h2>패키지와 옵션 <small>홈페이지 계산기에서 고른 내용이 그대로 들어와요</small></h2>
+      <p class="lab">패키지</p>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="p" value="350000" data-n="Standard"><b>Standard</b><span>350,000원 · 보정 12장</span></label>
+        <label class="opt"><input type="radio" name="p" value="620000" data-n="Deluxe" checked><b>Deluxe</b><span>620,000원 · 보정 18장</span></label>
+        <label class="opt"><input type="radio" name="p" value="750000" data-n="Premium"><b>Premium</b><span>750,000원 · 보정 25장</span></label>
+      </div>
+      <p class="lab">추가 옵션</p>
+      <div class="opts">
+        <label class="opt"><input type="checkbox" class="a" value="200000" data-n="드론 촬영"><b>드론 촬영</b><span>+200,000원</span></label>
+        <label class="opt"><input type="checkbox" class="a" value="150000" data-n="티저 필름"><b>티저 필름</b><span>+150,000원</span></label>
+        <label class="opt"><input type="checkbox" class="a" id="dvd" value="580000" data-n="본식 DVD"><b>본식 DVD</b><span id="dvdp">+420,000원</span></label>
+      </div>
+      <p class="lab">할인</p>
+      <div class="opts two">
+        <label class="opt"><input type="checkbox" class="d" value="50000" data-n="포트폴리오 동의"><b>포트폴리오 활용 동의</b><span>-50,000원</span></label>
+        <label class="opt"><input type="checkbox" class="d" value="30000" data-n="카페·블로그 후기"><b>카페·블로그 후기 작성</b><span>-30,000원</span></label>
+        <label class="opt"><input type="checkbox" class="d" value="20000" data-n="인스타그램 이벤트"><b>인스타그램 이벤트 참여</b><span>-20,000원</span></label>
+        <label class="opt"><input type="checkbox" class="ref" value="0"><b>지인 소개로 왔어요</b><span>촬영 후 30,000원 페이백</span></label>
+      </div>
+    </section>
+
+    <section class="card"><h2>더 알려 주실 것</h2>
+      <label class="f"><span>꼭 남기고 싶은 장면이나 요청 사항</span><textarea placeholder="예: 반려견과 함께 찍고 싶어요"></textarea></label>
+      <label class="f"><span>저희를 어떻게 알게 되셨나요?</span><select><option selected>인스타그램</option><option>네이버 검색</option><option>지인 소개</option><option>웨딩 카페</option><option>기타</option></select></label>
+    </section>
+
+    <section class="card agree"><h2>확인해 주세요</h2>
+      <label><input type="checkbox" required><span>개인정보 수집·이용에 동의해요 (필수)<em>이름, 연락처, 촬영 정보는 예약 진행과 촬영 안내에만 사용해요.</em></span></label>
+      <label><input type="checkbox" required><span>예약 규정을 확인했어요 (필수)<em>예약 확정 후 촬영 7일 전까지는 일정 변경이 가능해요. 그 이후 변경 또는 취소는 예약금 환불이 어려울 수 있어요. 서울·수도권 밖 촬영은 출장비가 더해져요.</em></span></label>
+    </section>
+  </div>
+
+  <aside class="sum" aria-live="polite">
+    <h3>신청 내용</h3>
+    <div class="who" id="who"></div><div class="when" id="when"></div>
+    <ul id="lines"></ul>
+    <div class="tot"><span>합계</span><strong id="tot">0원</strong></div>
+    <div class="dep">지금은 결제하지 않아요.<br>일정 확인 후 <b>예약금과 입금 계좌</b>를 안내해 드려요.</div>
+    <button class="btn primary">예약 신청하기</button>
+    <p>서울·수도권 밖 촬영은 출장비가 더해져요.</p>
+  </aside>
+</form>
+
+<div class="done">
+  <div class="ticket">
+    <span class="st">신청서 작성 완료</span>
+    <h1>마지막으로 카카오톡에<br>붙여 넣어 보내 주세요</h1>
+    <div class="d" id="dWho"></div>
+    <dl id="dList"></dl>
+    <div class="pay">
+      <h2>신청 내용을 복사했어요</h2>
+      <p>아래 버튼을 누르면 프로스퍼 스냅 카카오톡 채팅이 열려요. 대화창에 <b>붙여넣기</b>만 해서 보내 주시면 신청이 접수돼요.</p>
+      <div class="act" style="margin-top:14px"><a class="btn kakao" id="sendKakao" href="https://pf.kakao.com/_GxnGIX/chat" target="_blank" rel="noopener">카카오톡 열고 붙여넣기</a><button type="button" class="btn ghost" id="copyAgain">다시 복사하기</button></div>
+    </div>
+    <ol class="next">
+      <li class="on"><span>신청서 작성<small>방금 끝났어요</small></span></li>
+      <li><span>카카오톡으로 보내기<small>복사한 내용을 붙여 넣어 보내 주세요</small></span></li>
+      <li><span>일정 확인 · 예약금 안내<small>촬영 가능 여부를 확인하고 예약금과 계좌를 알려 드려요</small></span></li>
+      <li><span>예약 확정<small>입금이 확인되면 확정 메시지를 보내 드려요</small></span></li>
+    </ol>
+    <div class="act"><a class="btn ghost" href="index.html">홈으로</a></div>
+  </div>
+</div>
+
+<div class="bar"><span id="barTot"></span><button class="btn primary" form="form">예약 신청하기</button></div>
+
+<script>
+const won=n=>n.toLocaleString('ko-KR')+'원', $=id=>document.getElementById(id);
+const today=new Date();today.setHours(0,0,0,0);
+let view=new Date(today.getFullYear(),today.getMonth(),1), picked=null, summary='';
+const fmt=d=>`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 (${'일월화수목금토'[d.getDay()]})`;
+const spot=()=>$('spotMode').selectedIndex===1||!$('place').value.trim()?'장소 추천 요청':$('place').value.trim();
+// shortcut: 마감 날짜를 보여 주지 않음. 예약 자동화(구글 캘린더 연동) 때 막힌 날짜를 받아와 disabled 처리
+function drawCal(){
+  const y=view.getFullYear(),m=view.getMonth(),first=view.getDay(),last=new Date(y,m+1,0).getDate();
+  $('mon').textContent=`${y}년 ${m+1}월`;
+  $('prev').disabled=+view<=+new Date(today.getFullYear(),today.getMonth(),1);
+  let h='일월화수목금토'.split('').map(w=>`<span class="w">${w}</span>`).join('')+'<span></span>'.repeat(first);
+  for(let d=1;d<=last;d++){const dt=new Date(y,m,d),past=dt<today,sel=!!picked&&+dt===+picked;
+    h+=`<button type="button" data-d="${d}" class="${sel?'sel':''}" ${past?'disabled':''} aria-label="${m+1}월 ${d}일" aria-pressed="${sel}">${d}<small></small></button>`}
+  $('days').innerHTML=h;
+}
+$('prev').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);drawCal()};
+$('next').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);drawCal()};
+$('days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;picked=new Date(view.getFullYear(),view.getMonth(),+b.dataset.d);$('dayPick').textContent='고른 날짜: '+fmt(picked);drawCal();calc()});
+function calc(){
+  const p=document.querySelector('input[name=p]:checked'), up=+p.value>=620000;
+  $('dvd').value=up?420000:580000;$('dvdp').textContent=up?'+420,000원':'+580,000원';
+  const rows=[[p.dataset.n,+p.value]];
+  document.querySelectorAll('.a:checked').forEach(i=>rows.push([i.dataset.n,+i.value]));
+  document.querySelectorAll('.d:checked').forEach(i=>rows.push([i.dataset.n,-i.value]));
+  const tot=rows.reduce((s,[,v])=>s+v,0);
+  $('lines').innerHTML='';
+  rows.forEach(([n,v])=>{const li=document.createElement('li'),a=document.createElement('span'),c=document.createElement('span');a.textContent=n;c.textContent=(v<0?'-':'')+won(Math.abs(v));li.append(a,c);$('lines').append(li)});
+  $('tot').textContent=$('barTot').textContent=won(tot);
+  const g=$('groom').value.trim(),br=$('bride').value.trim();
+  $('who').textContent=g||br?`신랑 ${g||'-'} · 신부 ${br||'-'}`:'두 분 이름을 적어 주세요';
+  $('when').textContent=`${picked?fmt(picked):'날짜 미선택'} · ${$('time').value} · ${spot()}`;
+  return {rows,tot};
+}
+function copy(){if(navigator.clipboard)navigator.clipboard.writeText(summary).catch(()=>{})}
+function done(){
+  if(!picked){$('dayPick').textContent='촬영 날짜를 먼저 골라 주세요.';$('days').scrollIntoView({block:'center'});return}
+  const {rows,tot}=calc(), how=document.querySelectorAll('#form select')[2];
+  const items=[['이름',$('who').textContent],['연락처',$('tel').value.trim()],['촬영 날짜',fmt(picked)],['시간대',$('time').value],['장소',spot()],
+    ['구성',rows.filter(r=>r[1]>0).map(r=>r[0]).join(', ')],['할인',rows.filter(r=>r[1]<0).map(r=>r[0]).join(', ')||'없음'],
+    ['예상 금액',won(tot)],['지인 소개',document.querySelector('.ref').checked?'예':'아니요'],
+    ['요청 사항',document.querySelector('#form textarea').value.trim()||'없음'],['알게 된 경로',how.options[how.selectedIndex].text]];
+  $('dWho').textContent=$('who').textContent;
+  $('dList').innerHTML='';
+  items.slice(2,8).forEach(([k,v])=>{const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v;$('dList').append(dt,dd)});
+  summary='[프로스퍼 스냅 예약 신청]\n'+items.map(([k,v])=>`${k}: ${v}`).join('\n');
+  copy();document.body.classList.add('is-done');scrollTo(0,0);
+}
+$('copyAgain').onclick=copy;$('sendKakao').addEventListener('click',copy);
+// 홈페이지 계산기·패키지 버튼에서 넘어온 구성 반영 (?pick=Deluxe|드론 촬영|…)
+const pick=new URLSearchParams(location.search).get('pick');
+if(pick){const names=pick.split('|');document.querySelectorAll('#form .opt input[data-n]').forEach(i=>{if(i.type==='checkbox')i.checked=names.includes(i.dataset.n);else if(names.includes(i.dataset.n))i.checked=true})}
+document.querySelectorAll('#form input,#form select,#form textarea').forEach(i=>i.addEventListener('change',calc));
+drawCal();calc();
+if(!pick)console.assert($('tot').textContent==='620,000원','calc check: 기본 Deluxe 620,000');
+</script>
+</body></html>

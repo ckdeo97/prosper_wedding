@@ -1,794 +1,299 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PROSPER SNAP | 웨딩 스냅 촬영</title>
-    <meta name="description" content="프로스퍼 스냅 - 당신의 가장 빛나는 순간을 담는 프리미엄 웨딩 스냅 스튜디오">
-    <link rel="icon" type="image/x-icon" href="asset/favicon.ico">
-    <link rel="shortcut icon" href="asset/favicon.ico">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Noto+Sans+KR:wght@300;400;500;600&family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --cream: #faf8f5; --cream-warm: #f5f0ea; --cream-deep: #efe9e0; --ivory: #ffffff;
-            --gold: #b08d57; --gold-light: #c9a96e; --gold-muted: rgba(176,141,87,0.10); --navy: #1e2a3a;
-            --text-dark: #2a2a2a; --text-body: #5a5550; --text-light: #8a827a; --text-faint: #b8b0a8;
-            --border: rgba(176,141,87,0.15); --border-light: rgba(0,0,0,0.06);
-            --shadow-soft: 0 4px 30px rgba(0,0,0,0.04); --shadow-card: 0 8px 40px rgba(0,0,0,0.07);
-        }
-        * { margin:0; padding:0; box-sizing:border-box; }
-        html { scroll-behavior:smooth; font-size:16px; }
-        body { font-family:'Noto Sans KR',sans-serif; background-color:var(--cream); color:var(--text-body); overflow-x:hidden; -webkit-font-smoothing:antialiased; }
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROSPER SNAP | 서울·수도권 야외 웨딩 스냅</title>
+<meta name="description" content="프로스퍼 스냅 - 서울·수도권 야외 웨딩 스냅. 정성껏 보정한 사진과 촬영 원본 전체를 드려요.">
+<link rel="icon" type="image/x-icon" href="asset/favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital@1&family=Hahmlet:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<style>
+:root{--paper:#FBFAF8;--ink:#1F2633;--slate:#5B6472;--mist:#E8ECEF;--blush:#E3D5BC;--berry:#8A6A3E;--line:#D9DDE2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.7 Pretendard,sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.serif{font-family:Hahmlet,serif}
+a,button,input,label{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--berry);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+header{display:flex;align-items:center;gap:32px;padding:22px 40px;max-width:1260px;margin:0 auto}
+.logo{font:500 21px Hahmlet;letter-spacing:-.01em;margin-right:auto}
+header nav{display:flex;gap:28px;font-size:14px;color:var(--slate)}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:12px 22px;font-weight:600;font-size:15px;border:0;cursor:pointer;text-decoration:none}
+.btn.primary{background:var(--berry);color:#fff}
+.btn.ghost{background:transparent;border:1px solid var(--ink)}
+.btn.kakao{background:#FEE500;color:#191919}
+header .btn{padding:9px 18px;font-size:14px}
+/* hero */
+.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:center;max-width:1260px;margin:0 auto;padding:10px 40px 90px}
+.hero .ph{height:680px;border-radius:280px 280px 6px 6px;overflow:hidden}
+.hero h1{font:400 42px/1.35 Hahmlet;letter-spacing:-.025em}
+.hero .lead{color:var(--slate);margin:16px 0 34px;font-size:17px}
+.inv{background:#fff;border:1px solid var(--line);border-radius:6px;padding:34px 34px 28px;position:relative;box-shadow:0 1px 0 var(--line),0 24px 48px -28px rgba(31,38,51,.35)}
+.inv::before{content:"";position:absolute;inset:8px;border:1px solid var(--blush);border-radius:3px;pointer-events:none}
+.inv h2{font:500 15px Hahmlet;color:var(--berry);text-align:center;margin-bottom:22px}
+.inv .ln{font:400 21px/2.4 Hahmlet;text-align:center}
+.inv input{border:0;border-bottom:1px solid var(--ink);background:transparent;text-align:center;font:500 21px Hahmlet;width:96px;padding:0 2px}
+.inv input.s{width:46px}.inv input.w{width:220px}
+.inv input::placeholder{color:#B4BAC2;font-weight:400}
+.inv .act{margin-top:24px;display:grid;gap:10px}
+.inv .act .btn{width:100%;padding:15px}
+.inv small{display:block;text-align:center;color:var(--slate);font-size:13px;margin-top:4px}
+.trust{display:flex;gap:28px;margin-top:26px;font-size:14px;color:var(--slate)}
+.trust b{color:var(--ink);font-weight:600}
+/* hero (H3 방식) */
+.hx{position:relative;height:860px;color:#fff;overflow:hidden;background:var(--ink)}
+.hx>img{position:absolute;inset:0}
+.hx::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,38,51,.55) 0,rgba(31,38,51,.05) 30%,rgba(31,38,51,.15) 55%,rgba(31,38,51,.9) 100%)}
+.hx header{position:relative;z-index:2}.hx header nav{color:rgba(255,255,255,.85)}
+.hx .in{position:absolute;z-index:2;left:0;right:0;bottom:70px;max-width:1260px;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:1fr 420px;gap:60px;align-items:end}
+.hx h1{font:400 48px/1.35 Hahmlet;letter-spacing:-.03em}
+.hx .lead{opacity:.85;margin-top:16px;font-size:17px;max-width:480px}
+.hx .trust{color:rgba(255,255,255,.75)}.hx .trust b{color:#fff}
+.card{background:var(--paper);color:var(--ink);padding:30px 30px 24px;position:relative}
+.card::before{content:"";position:absolute;inset:7px;border:1px solid var(--berry);pointer-events:none}
+.card::after{content:"";position:absolute;inset:11px;border:1px solid var(--blush);pointer-events:none}
+.card h2{font:400 18px Hahmlet;text-align:center;margin-bottom:6px}
+.card .orn{display:block;text-align:center;font:italic 400 17px Cormorant;color:var(--berry);margin-bottom:8px}
+.card label{display:grid;grid-template-columns:56px 1fr;align-items:center;border-bottom:1px solid var(--line);position:relative;z-index:1}
+.card label span{font-size:13px;color:var(--slate)}
+.card input{border:0;background:transparent;padding:12px 0;font:400 17px Hahmlet;width:100%}
+.card input::placeholder{color:#B4BAC2}
+.card .two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.card .btn{position:relative;z-index:1;width:100%;margin-top:10px;padding:16px;border-radius:2px}
+.card .btn.primary{margin-top:22px}
+.card h2{line-height:1.6}
+.card dl{position:relative;z-index:1;margin-top:14px}
+.card dl div{display:grid;grid-template-columns:56px 1fr;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.card dt{font-size:13px;color:var(--slate);padding-top:2px}
+.card dd small{display:block;font-size:12px;color:var(--slate)}
+.card p{position:relative;z-index:1;text-align:center;font-size:12px;color:var(--slate);margin-top:10px}
+/* gallery */
+section{padding:100px 0}
+.h2{font:400 36px/1.35 Hahmlet;letter-spacing:-.02em}
+.sub{color:var(--slate);margin-top:10px;max-width:560px}
+.gal{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:120px;gap:14px;margin-top:44px}
+.gal div{border-radius:4px;overflow:hidden}
+.g1{grid-column:1/6;grid-row:span 4}.g2{grid-column:6/9;grid-row:span 3}.g3{grid-column:9/13;grid-row:span 2}.g4{grid-column:9/13;grid-row:span 3}.g5{grid-column:6/9;grid-row:span 3}.g6{grid-column:1/6;grid-row:span 2}
+/* compare */
+.cmp{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;margin-top:40px;font-size:15px}
+th,td{padding:18px 16px;text-align:center;border-bottom:1px solid var(--mist)}
+th:first-child,td:first-child{text-align:left;color:var(--slate);font-weight:400;width:24%}
+thead th{font:500 22px Hahmlet;padding-bottom:6px;border-bottom:0}
+thead td{font-size:14px;color:var(--slate);border-bottom:1px solid var(--line);padding-top:0}
+.col-best{background:#F8F3EA}
+thead th.col-best{border-radius:10px 10px 0 0;position:relative}
+.badge{display:inline-block;font:600 12px Pretendard;background:var(--berry);color:#fff;border-radius:999px;padding:2px 10px;margin-left:6px;vertical-align:middle}
+.price{font:500 26px Hahmlet}
+.price small{font:400 14px Pretendard;margin-left:2px}
+td .btn{padding:10px 18px;font-size:14px}
+/* calc */
+.calc{display:grid;grid-template-columns:1fr 380px;gap:48px;margin-top:40px;align-items:start}
+fieldset{border:0;margin-bottom:30px}
+legend{font:500 18px Hahmlet;margin-bottom:14px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.opt{position:relative;border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:#fff;cursor:pointer;display:block}
+.opt input{position:absolute;opacity:0}
+.opt b{display:block;font-weight:600}
+.opt span{font-size:14px;color:var(--slate)}
+.opt:has(input:checked){border-color:var(--berry);box-shadow:inset 0 0 0 1px var(--berry);background:#FBF7F0}
+.opt:has(input:disabled){opacity:.45;cursor:not-allowed}
+/* album */
+.alb{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:center;margin-top:44px}
+.spread{display:grid;grid-template-columns:1fr 1fr;aspect-ratio:28/11;background:#fff;padding:14px;border-radius:4px;box-shadow:0 30px 50px -30px rgba(31,38,51,.5),0 0 0 1px var(--line);position:relative}
+.spread div{overflow:hidden}
+.spread::after{content:"";position:absolute;top:14px;bottom:14px;left:calc(50% - 18px);width:36px;background:linear-gradient(90deg,transparent,rgba(0,0,0,.22) 50%,transparent)}
+.minis{display:flex;gap:14px;margin-top:22px;align-items:flex-end}
+.minis div{width:96px;aspect-ratio:10/8;padding:5px;background:#fff;box-shadow:0 0 0 1px var(--line),0 14px 22px -16px rgba(31,38,51,.6);border-radius:2px}
+.minis span{font-size:13px;color:var(--slate);margin-left:6px}
+.items{list-style:none}
+.items li{display:grid;grid-template-columns:1fr auto;gap:4px 20px;padding:22px 0;border-bottom:1px solid var(--line)}
+.items li:first-child{border-top:1px solid var(--ink)}
+.items h3{font:500 20px Hahmlet}
+.items .pr{font:500 20px Hahmlet;color:var(--berry);text-align:right}
+.items p{grid-column:1/-1;font-size:14px;color:var(--slate)}
+.items .tag{display:inline-block;font:600 12px Pretendard;border:1px solid var(--ink);border-radius:999px;padding:1px 9px;margin-left:8px;vertical-align:3px}
+.note{font-size:13px;color:var(--slate);margin-top:16px}
+.opt:has(input:focus-visible){outline:2px solid var(--berry);outline-offset:2px}
+.opts.two{grid-template-columns:repeat(2,1fr)}
+.sum{position:sticky;top:20px;background:var(--ink);color:#fff;border-radius:12px;padding:30px}
+.sum h3{font:400 17px Hahmlet;color:#C9CED6}
+.sum ul{list-style:none;margin:16px 0;font-size:14px;color:#C9CED6}
+.sum li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.sum .tot{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0 22px}
+.sum .tot strong{font:500 36px Hahmlet}
+.sum .btn{width:100%;padding:15px}
+.sum p{font-size:13px;color:#9AA3AF;margin-top:12px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:44px;counter-reset:s}
+.steps li{list-style:none;padding:0 24px 0 0;position:relative}
+.steps li::before{counter-increment:s;content:counter(s);display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--ink);font:500 16px Hahmlet;background:var(--paper);position:relative;z-index:1}
+.steps li::after{content:"";position:absolute;left:40px;right:0;top:20px;height:1px;background:var(--line)}
+.steps li:last-child::after{display:none}
+.steps h3{font:500 19px Hahmlet;margin:18px 0 6px}
+.steps p{font-size:14px;color:var(--slate)}
+/* faq */
+.faq{display:grid;grid-template-columns:360px 1fr;gap:60px}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{font:500 18px Hahmlet;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";font-family:Pretendard;color:var(--berry)}
+details[open] summary::after{content:"–"}
+details p{color:var(--slate);margin-top:10px;font-size:15px;max-width:620px}
+.disc{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:40px}
+.disc div{border:1px dashed var(--berry);border-radius:8px;padding:16px;background:#fff}
+.disc b{font:500 18px Hahmlet;color:var(--berry);display:block}
+.disc span{font-size:14px;color:var(--slate)}
+/* end */
+.end{background:var(--mist);text-align:center}
+.end .h2{font-size:40px}
+.end .row{display:flex;gap:12px;justify-content:center;margin-top:30px}
+.end .row .btn{padding:15px 30px}
+footer{padding:36px 40px;font-size:13px;color:var(--slate);text-align:center}
+.bar{display:none}
+@media (max-width:760px){
+  .wrap{padding:0 20px} header{padding:16px 20px} header nav,header .btn{display:none}
+  .hero{grid-template-columns:1fr;gap:28px;padding:0 20px 60px}
+  .hero .ph{height:420px;border-radius:200px 200px 6px 6px}
+  .hero h1{font-size:32px}.hero .lead{font-size:15px;margin-bottom:24px}
+  .inv{padding:26px 20px 22px}.inv .ln{font-size:17px}.inv input{font-size:17px;width:76px}.inv input.s{width:36px}.inv input.w{width:180px}
+  .trust{flex-wrap:wrap;gap:8px 18px}
+  .hx{height:auto;padding-bottom:30px}.hx>img{height:560px}
+  .hx::after{background:linear-gradient(180deg,rgba(31,38,51,.5) 0,rgba(31,38,51,0) 25%,rgba(31,38,51,.6) 45%,var(--ink) 62%)}
+  .hx .in{position:relative;bottom:auto;grid-template-columns:1fr;gap:28px;padding:250px 20px 0}
+  .hx h1{font-size:32px}.hx .lead{font-size:15px}.card{padding:26px 20px 20px}
+  section{padding:64px 0}.h2{font-size:26px}
+  .gal{grid-auto-rows:80px;gap:8px}.g1{grid-column:1/8}.g2{grid-column:8/13}.g3{grid-column:1/13}.g4{grid-column:1/7}.g5{grid-column:7/13}.g6{display:none}
+  .cmp table{font-size:13px} th,td{padding:12px 6px} thead th{font-size:16px}.price{font-size:18px} td .btn{padding:8px 10px;font-size:12px} .badge{display:block;width:max-content;margin:4px auto 0}
+  .alb{grid-template-columns:1fr;gap:30px}.spread{padding:8px}.spread::after{top:8px;bottom:8px}.minis div{width:76px}
+  .calc{grid-template-columns:1fr;gap:10px}.opts,.opts.two{grid-template-columns:1fr}
+  .sum{position:static}
+  .steps{grid-template-columns:1fr;gap:22px}.steps li{padding-left:56px}.steps li::before{position:absolute;left:0;top:0}.steps li::after{left:20px;right:auto;top:40px;width:1px;height:calc(100% + 22px)}.steps h3{margin-top:6px}
+  .faq{grid-template-columns:1fr;gap:10px}.disc{grid-template-columns:1fr 1fr}
+  .end .h2{font-size:28px}.end .row{flex-direction:column;padding:0 20px}
+  footer{padding-bottom:100px}
+  .bar{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;position:fixed;left:0;right:0;bottom:0;padding:10px 14px 14px;background:rgba(251,250,248,.96);border-top:1px solid var(--line);z-index:9}
+  .bar .btn{padding:13px}
+}
+</style>
+<script src="photos.js"></script>
+</head><body>
 
-        /* NAV */
-        nav { position:fixed; top:0; left:0; width:100%; z-index:1000; padding:1.25rem 3rem; display:flex; justify-content:space-between; align-items:center; transition:all 0.5s cubic-bezier(0.22,1,0.36,1); }
-        nav.scrolled { background:rgba(250,248,245,0.93); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); padding:0.75rem 3rem; border-bottom:1px solid var(--border-light); box-shadow:0 1px 20px rgba(0,0,0,0.03); }
-        .nav-logo { height:38px; opacity:0.9; transition:opacity 0.3s; }
-        .nav-logo:hover { opacity:1; }
-        .nav-links { display:flex; gap:2.5rem; list-style:none; }
-        .nav-links a { color:var(--text-body); text-decoration:none; font-size:0.77rem; letter-spacing:0.15em; text-transform:uppercase; font-weight:400; transition:color 0.3s; position:relative; }
-        .nav-links a::after { content:''; position:absolute; bottom:-4px; left:0; width:0; height:1px; background:var(--gold); transition:width 0.4s cubic-bezier(0.22,1,0.36,1); }
-        .nav-links a:hover { color:var(--gold); }
-        .nav-links a:hover::after { width:100%; }
-        .nav-mobile-toggle { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:5px; }
-        .nav-mobile-toggle span { width:22px; height:1.5px; background:var(--text-body); transition:all 0.3s; }
-        @media (max-width:768px) {
-            nav { padding:1rem 1.5rem; } nav.scrolled { padding:0.7rem 1.5rem; }
-            .nav-links { display:none; position:fixed; top:0; left:0; width:100%; height:100vh; background:var(--cream); flex-direction:column; align-items:center; justify-content:center; gap:2.5rem; z-index:999; }
-            .nav-links.open { display:flex; } .nav-links a { font-size:1rem; }
-            .nav-mobile-toggle { display:flex; z-index:1001; }
-        }
-
-        /* HERO */
-        section.hero, .hero { min-height:100vh; max-width:100% !important; width:100%; margin-left:0 !important; margin-right:0 !important; display:flex; align-items:center; justify-content:center; text-align:center; padding:8rem 2rem 6rem; position:relative; overflow:hidden; background:linear-gradient(180deg,var(--ivory) 0%,var(--cream) 100%); }
-        .hero-deco-top { position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg,transparent 10%,var(--border) 50%,transparent 90%); }
-        .hero-content { max-width:720px; position:relative; z-index:2; }
-        .hero-ornament { display:flex; align-items:center; justify-content:center; gap:1rem; margin-bottom:2rem; opacity:0; animation:fadeUp 1s 0.4s cubic-bezier(0.22,1,0.36,1) forwards; }
-        .hero-ornament-line { width:50px; height:1px; background:var(--gold); opacity:0.4; }
-        .hero-ornament-diamond { width:6px; height:6px; border:1px solid var(--gold); transform:rotate(45deg); opacity:0.6; }
-        .hero-title { font-family:'Noto Serif KR','Cormorant Garamond',serif; font-size:clamp(1.8rem,4vw,2.9rem); font-weight:300; line-height:1.8; color:var(--text-dark); letter-spacing:0.03em; opacity:0; animation:fadeUp 1s 0.6s cubic-bezier(0.22,1,0.36,1) forwards; }
-        .hero-subtitle { font-family:'Cormorant Garamond',serif; font-size:0.82rem; letter-spacing:0.4em; text-transform:uppercase; color:var(--gold); margin-top:1.5rem; font-weight:500; opacity:0; animation:fadeUp 1s 0.8s cubic-bezier(0.22,1,0.36,1) forwards; }
-        .hero-desc { font-size:0.9rem; line-height:2; color:var(--text-light); margin-top:2rem; font-weight:300; max-width:500px; margin-left:auto; margin-right:auto; opacity:0; animation:fadeUp 1s 1s cubic-bezier(0.22,1,0.36,1) forwards; }
-        .hero-cta-group { display:flex; gap:1rem; justify-content:center; margin-top:3rem; flex-wrap:wrap; opacity:0; animation:fadeUp 1s 1.2s cubic-bezier(0.22,1,0.36,1) forwards; }
-        .hero-scroll { position:absolute; bottom:2rem; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:0.5rem; opacity:0; animation:fadeUp 1s 1.6s cubic-bezier(0.22,1,0.36,1) forwards; white-space:nowrap; }
-        .hero-scroll span { font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--text-faint); }
-        .scroll-line { width:1px; height:36px; background:linear-gradient(to bottom,var(--gold),transparent); animation:scrollPulse 2s ease-in-out infinite; }
-        @keyframes scrollPulse { 0%,100% { opacity:0.3; transform:scaleY(0.6); } 50% { opacity:0.8; transform:scaleY(1); } }
-        @keyframes fadeUp { from { opacity:0; transform:translateY(25px); } to { opacity:1; transform:translateY(0); } }
-
-        /* BUTTONS */
-        .btn { display:inline-flex; align-items:center; gap:0.5rem; padding:0.9rem 2.2rem; font-size:0.77rem; letter-spacing:0.12em; text-transform:uppercase; text-decoration:none; font-family:'Noto Sans KR',sans-serif; font-weight:500; border-radius:0; transition:all 0.4s cubic-bezier(0.22,1,0.36,1); cursor:pointer; border:none; white-space:nowrap; }
-        .btn-gold { background:var(--gold); color:var(--ivory); }
-        .btn-gold:hover { background:var(--gold-light); transform:translateY(-2px); box-shadow:0 8px 30px rgba(176,141,87,0.25); }
-        .btn-outline-dark { background:transparent; color:var(--text-dark); border:1px solid rgba(0,0,0,0.15); }
-        .btn-outline-dark:hover { border-color:var(--gold); color:var(--gold); transform:translateY(-2px); }
-
-        /* 모바일 공통 텍스트 줄바꿈 방지 */
-        @media (max-width:768px) {
-            .hero-cta-group { flex-wrap:nowrap; gap:0.6rem; }
-            .hero-cta-group .btn { padding:0.9rem 1.4rem; font-size:0.72rem; }
-            .hero-desc { word-break:keep-all; }
-            .section-title { word-break:keep-all; }
-            #contact .contact-card p { word-break:keep-all; }
-        }
-
-        /* SECTIONS */
-        section { padding:6rem 2rem; max-width:1200px; margin:0 auto; }
-        .section-header { text-align:center; margin-bottom:4rem; }
-        .section-label { font-family:'Cormorant Garamond',serif; font-size:0.72rem; letter-spacing:0.35em; text-transform:uppercase; color:var(--gold); margin-bottom:0.75rem; display:block; font-weight:500; }
-        .section-title { font-family:'Cormorant Garamond',serif; font-size:clamp(1.8rem,3.5vw,2.6rem); font-weight:300; color:var(--text-dark); letter-spacing:0.05em; }
-        .section-ornament { display:flex; align-items:center; justify-content:center; gap:0.75rem; margin-top:1.25rem; }
-        .section-ornament-line { width:30px; height:1px; background:var(--gold); opacity:0.35; }
-        .section-ornament-dot { width:4px; height:4px; border:1px solid var(--gold); transform:rotate(45deg); opacity:0.5; }
-        .reveal { opacity:0; transform:translateY(35px); transition:all 0.8s cubic-bezier(0.22,1,0.36,1); }
-        .reveal.visible { opacity:1; transform:translateY(0); }
-        .section-alt { background:var(--ivory); padding:6rem 0; margin:0; max-width:100%; }
-        .section-alt .section-inner { max-width:1200px; margin:0 auto; padding:0 2rem; }
-
-        /* ABOUT */
-        .about-wrapper { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; }
-        .about-visual { position:relative; }
-        .about-photo-frame { position:relative; aspect-ratio:3/4; overflow:hidden; background:var(--cream-deep); box-shadow:var(--shadow-card); }
-        .about-photo-frame img { width:100%; height:100%; object-fit:cover; display:block; }
-        .about-photo-frame::before { content:''; position:absolute; inset:-1px; border:1px solid var(--border); z-index:1; pointer-events:none; }
-        .about-accent-frame { position:absolute; top:-12px; right:-12px; width:100%; height:100%; border:1px solid var(--border); pointer-events:none; }
-        .about-photo-frame.no-image { display:flex; align-items:center; justify-content:center; flex-direction:column; gap:0.75rem; }
-        .about-photo-frame.no-image::after { content:'asset/about.jpg'; font-size:0.75rem; color:var(--text-faint); letter-spacing:0.05em; font-family:monospace; }
-        .about-text h3 { font-family:'Noto Serif KR',serif; font-size:1.4rem; font-weight:400; color:var(--text-dark); line-height:1.8; margin-bottom:1.25rem; }
-        .about-text p { font-size:0.9rem; line-height:2; color:var(--text-body); font-weight:300; margin-bottom:1rem; }
-        @media (max-width:768px) { .about-wrapper { grid-template-columns:1fr; gap:2.5rem; } .about-accent-frame { display:none; } }
-
-        /* ── GALLERY ── */
-        #gallery { padding-top:6rem; padding-bottom:6rem; max-width:1400px; }
-
-        #galleryOuter { width:100%; overflow:hidden; display:flex; justify-content:center; }
-        #galleryWrap { transform-origin:top center; }
-
-        /* grid: 완전 고정 픽셀. 이 값이 "원본 크기" 기준 */
-        #galleryGrid {
-            display: grid;
-            grid-template-columns: 300px 300px 300px;
-            grid-auto-rows: 200px;
-            gap: 6px;
-            width: 912px;  /* 300*3 + 6*2 */
-        }
-
-        .gallery-item { position:relative; overflow:hidden; background:var(--cream-deep); cursor:pointer; }
-        .gallery-item[data-layout="feature"] { grid-column:span 2; grid-row:span 2; }
-        .gallery-item[data-layout="tall"]    { grid-row:span 2; }
-        .gallery-item[data-layout="wide"]    { grid-column:span 2; }
-        .gallery-item img { width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.7s cubic-bezier(0.22,1,0.36,1); }
-        .gallery-item:hover img { transform:scale(1.04); }
-        .gallery-item .gallery-overlay { position:absolute; inset:0; background:linear-gradient(to top,rgba(30,20,10,0.35) 0%,transparent 60%); opacity:0; transition:opacity 0.4s; }
-        .gallery-item:hover .gallery-overlay { opacity:1; }
-        .gallery-item.no-image { display:flex; align-items:center; justify-content:center; flex-direction:column; gap:0.5rem; }
-        body:not(.admin-mode) .gallery-item.no-image { display:none !important; }
-        .gallery-placeholder-icon { opacity:0.2; }
-        .gallery-placeholder-icon svg { width:32px; height:32px; stroke:var(--text-dark); }
-        .gallery-placeholder-path { font-size:0.65rem; color:var(--text-faint); font-family:monospace; text-align:center; padding:0 1rem; }
-
-        /* ADMIN */
-        body.admin-mode .gallery-item { outline:2px dashed rgba(176,141,87,0.4); }
-        body.admin-mode .gallery-item:hover { outline-color:var(--gold); }
-        .admin-bar { display:none; position:fixed; bottom:0; left:0; right:0; z-index:9000; background:#1a1a1a; color:#fff; padding:0.9rem 2rem; align-items:center; gap:1.5rem; border-top:2px solid var(--gold); }
-        body.admin-mode .admin-bar { display:flex; }
-        .admin-bar-label { font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); font-weight:600; white-space:nowrap; }
-        .admin-bar-note { font-size:0.75rem; color:rgba(255,255,255,0.5); flex:1; }
-        .admin-export-btn { background:var(--gold); color:#fff; border:none; cursor:pointer; padding:0.55rem 1.4rem; font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; font-family:'Noto Sans KR',sans-serif; white-space:nowrap; transition:background 0.2s; }
-        .admin-export-btn:hover { background:var(--gold-light); }
-        .gallery-edit-overlay { display:none; position:absolute; inset:0; z-index:100; background:rgba(10,8,5,0.82); backdrop-filter:blur(2px); flex-direction:column; align-items:center; justify-content:center; gap:0.75rem; padding:1.25rem; }
-        body.admin-mode .gallery-item:hover .gallery-edit-overlay { display:flex; }
-        .edit-overlay-title { font-size:0.65rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); margin-bottom:0.25rem; }
-        .edit-field-label { font-size:0.65rem; color:rgba(255,255,255,0.5); align-self:flex-start; letter-spacing:0.05em; }
-        .edit-path-input { width:100%; background:rgba(255,255,255,0.08); border:1px solid rgba(176,141,87,0.4); color:#fff; font-size:0.72rem; padding:0.4rem 0.6rem; font-family:monospace; outline:none; }
-        .edit-path-input:focus { border-color:var(--gold); }
-        .edit-layout-select { width:100%; background:rgba(255,255,255,0.08); border:1px solid rgba(176,141,87,0.4); color:#fff; font-size:0.72rem; padding:0.4rem 0.6rem; outline:none; appearance:none; cursor:pointer; }
-        .edit-layout-select option { background:#1a1a1a; }
-        .edit-apply-btn { background:var(--gold); color:#fff; border:none; cursor:pointer; padding:0.45rem 1.2rem; font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase; width:100%; font-family:'Noto Sans KR',sans-serif; transition:background 0.2s; margin-top:0.25rem; }
-        .edit-apply-btn:hover { background:var(--gold-light); }
-        .edit-item-index { position:absolute; top:0.5rem; left:0.6rem; font-size:0.6rem; color:var(--gold); font-family:monospace; letter-spacing:0.05em; }
-
-        /* PACKAGES */
-        .packages-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.75rem; }
-        .package-card { position:relative; background:var(--ivory); border:1px solid var(--border-light); padding:2.25rem 2rem 2rem; transition:all 0.5s cubic-bezier(0.22,1,0.36,1); display:flex; flex-direction:column; min-height:480px; box-shadow:var(--shadow-soft); }
-        .package-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-card); border-color:var(--border); }
-        .package-card.featured { border-color:var(--border); box-shadow:var(--shadow-card); background:linear-gradient(160deg,var(--ivory) 0%,rgba(176,141,87,0.03) 100%); }
-        .package-badge { position:absolute; top:-1px; right:2rem; background:var(--gold); color:var(--ivory); font-size:0.6rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; padding:0.35rem 0.85rem 0.4rem; }
-        .package-tier { font-family:'Cormorant Garamond',serif; font-size:0.7rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--gold); margin-bottom:0.5rem; }
-        .package-name { font-family:'Noto Serif KR',serif; font-size:1.05rem; font-weight:400; color:var(--text-dark); margin-bottom:1.2rem; line-height:1.5; }
-        .package-price { font-family:'Cormorant Garamond',serif; font-size:2.3rem; font-weight:300; color:var(--text-dark); margin-bottom:0.15rem; }
-        .package-price .won { font-size:0.9rem; color:var(--text-light); font-weight:400; }
-        .package-divider { width:26px; height:1px; background:var(--gold); margin:1.2rem 0; opacity:0.4; }
-        .package-scope { font-size:0.77rem; color:var(--gold); letter-spacing:0.04em; margin-bottom:0.9rem; font-weight:500; }
-        .package-features { list-style:none; display:flex; flex-direction:column; gap:0.6rem; flex:1; }
-        .package-features li { font-size:0.83rem; color:var(--text-body); line-height:1.6; padding-left:1.2rem; position:relative; font-weight:300; }
-        .package-features li::before { content:''; position:absolute; left:0; top:0.55em; width:5px; height:5px; border:1px solid var(--gold); transform:rotate(45deg); }
-        .package-cta { margin-top:auto; padding-top:1.2rem; border-top:1px solid var(--border-light); }
-        @media (max-width:900px) { .packages-grid { grid-template-columns:1fr; max-width:480px; margin:0 auto; } }
-
-        /* ADDON CARDS */
-        .addon-card { display:grid; grid-template-columns:340px 1fr; gap:0; border:1px solid var(--border-light); background:var(--ivory); overflow:hidden; box-shadow:var(--shadow-soft); transition:box-shadow 0.4s,transform 0.4s; }
-        .addon-card:hover { box-shadow:var(--shadow-card); transform:translateY(-2px); }
-        .addon-card-video { position:relative; aspect-ratio:16/9; overflow:hidden; background:var(--cream-deep); flex-shrink:0; }
-        .addon-card-video video { width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.6s cubic-bezier(0.22,1,0.36,1); }
-        .addon-card:hover .addon-card-video video { transform:scale(1.03); }
-        .addon-card-video-label { position:absolute; bottom:0.75rem; left:0.85rem; font-family:'Cormorant Garamond',serif; font-size:0.68rem; letter-spacing:0.25em; text-transform:uppercase; color:rgba(255,255,255,0.7); }
-        .addon-card-body { padding:2rem 2.25rem; display:flex; flex-direction:column; justify-content:center; gap:0.9rem; }
-        .addon-card-top { display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; }
-        .addon-card-name { font-family:'Noto Serif KR',serif; font-size:1.1rem; font-weight:400; color:var(--text-dark); margin-bottom:0.35rem; }
-        .addon-card-price { font-family:'Cormorant Garamond',serif; font-size:1.7rem; font-weight:300; color:var(--gold); line-height:1; }
-        .addon-card-tag { flex-shrink:0; background:var(--gold-muted); border:1px solid var(--border); color:var(--gold); font-size:0.65rem; letter-spacing:0.12em; text-transform:uppercase; padding:0.3rem 0.7rem; white-space:nowrap; height:fit-content; margin-top:0.2rem; }
-        .addon-card-desc { font-size:0.87rem; color:var(--text-body); line-height:1.8; font-weight:300; }
-        .addon-card-notice { display:flex; align-items:flex-start; gap:0.5rem; font-size:0.75rem; color:var(--text-light); line-height:1.6; font-weight:300; padding-top:0.75rem; border-top:1px solid var(--border-light); }
-        .addon-card-notice svg { flex-shrink:0; margin-top:2px; stroke:var(--text-faint); }
-        @media (max-width:860px) { .addon-card { grid-template-columns:1fr; } .addon-card-video { aspect-ratio:16/9; } }
-
-        /* PROCESS */
-        .process-steps { display:grid; grid-template-columns:repeat(4,1fr); gap:0; position:relative; }
-        .process-steps::before { content:''; position:absolute; top:1.6rem; left:12.5%; right:12.5%; height:1px; background:linear-gradient(90deg,transparent,var(--border),var(--border),transparent); }
-        .process-step { text-align:center; padding:0 1rem; position:relative; }
-        .step-number { width:3.2rem; height:3.2rem; border:1px solid var(--border); background:var(--cream); display:flex; align-items:center; justify-content:center; margin:0 auto 1.25rem; position:relative; z-index:1; font-family:'Cormorant Garamond',serif; font-size:1rem; color:var(--gold); transition:all 0.3s; }
-        .process-step:hover .step-number { border-color:var(--gold); background:var(--gold-muted); }
-        .step-title { font-size:0.88rem; color:var(--text-dark); font-weight:500; margin-bottom:0.5rem; }
-        .step-desc { font-size:0.78rem; color:var(--text-light); line-height:1.7; font-weight:300; }
-        @media (max-width:768px) { .process-steps { grid-template-columns:repeat(2,1fr); gap:2rem; } .process-steps::before { display:none; } }
-
-        /* NOTICE */
-        .notice-item { display:flex; gap:1.1rem; align-items:flex-start; padding:1.5rem; background:var(--cream); border:1px solid var(--border-light); transition:border-color 0.3s; }
-        .notice-item:hover { border-color:var(--border); }
-        .notice-icon { width:36px; height:36px; flex-shrink:0; display:flex; align-items:center; justify-content:center; border:1px solid var(--border); background:var(--ivory); }
-        .notice-icon svg { width:15px; height:15px; }
-        .notice-title { font-size:0.88rem; color:var(--text-dark); font-weight:500; margin-bottom:0.4rem; }
-        .notice-body { font-size:0.8rem; color:var(--text-light); line-height:1.75; font-weight:300; }
-
-        @media (max-width:640px) {
-            .notice-grid { grid-template-columns: 1fr !important; }
-            .discount-grid { grid-template-columns: 1fr !important; }
-        }
-        .discount-item { padding:1.75rem; background:var(--ivory); border:1px solid var(--border-light); transition:all 0.3s; }
-        .discount-item:hover { border-color:var(--border); transform:translateY(-2px); box-shadow:var(--shadow-soft); }
-        .discount-amount { font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:300; color:var(--gold); line-height:1; margin-bottom:0.4rem; }
-        .discount-label { font-size:0.85rem; color:var(--text-dark); font-weight:500; margin-bottom:0.7rem; }
-        .discount-body { font-size:0.8rem; color:var(--text-light); line-height:1.75; font-weight:300; }
-
-        /* CONTACT */
-        #contact .contact-card { max-width:520px; margin:0 auto; text-align:center; background:var(--ivory); border:1px solid var(--border-light); padding:3.5rem 3rem; box-shadow:var(--shadow-card); }
-        .contact-icon-wrap { width:56px; height:56px; background:#FEE500; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 1.75rem; }
-        .contact-icon-wrap svg { width:28px; height:28px; fill:#191919; }
-        #contact .contact-card h3 { font-family:'Noto Serif KR',serif; font-size:1.25rem; font-weight:400; color:var(--text-dark); line-height:1.7; margin-bottom:1.25rem; }
-        #contact .contact-card p { font-size:0.88rem; color:var(--text-light); line-height:1.9; font-weight:300; margin-bottom:2rem; }
-        #contact .contact-card p strong { color:var(--text-dark); font-weight:600; }
-        .kakao-btn { display:inline-flex; align-items:center; gap:0.6rem; background:#FEE500; color:#191919; padding:0.9rem 2.2rem; font-size:0.82rem; font-weight:600; text-decoration:none; letter-spacing:0.05em; transition:all 0.3s; border-radius:0; }
-        .kakao-btn:hover { background:#f5da00; transform:translateY(-2px); box-shadow:0 6px 20px rgba(254,229,0,0.3); }
-        .kakao-btn svg { width:18px; height:18px; fill:#191919; }
-        .contact-social { display:flex; justify-content:center; gap:1.25rem; margin-top:1.75rem; padding-top:1.75rem; border-top:1px solid var(--border-light); }
-        .social-link { width:38px; height:38px; border:1px solid var(--border-light); display:flex; align-items:center; justify-content:center; color:var(--text-light); transition:all 0.3s; text-decoration:none; }
-        .social-link:hover { border-color:var(--gold); color:var(--gold); }
-        .social-link svg { width:15px; height:15px; fill:currentColor; }
-
-        /* FOOTER */
-        footer { background:var(--navy); padding:3rem 2rem; text-align:center; border-top:1px solid rgba(255,255,255,0.04); }
-        .footer-logo { height:34px; opacity:0.5; margin-bottom:1rem; filter:brightness(0) invert(1); }
-        .footer-text { font-size:0.72rem; color:rgba(255,255,255,0.28); letter-spacing:0.1em; }
-
-        /* MODALS */
-        .lightbox-modal { display:none; position:fixed; inset:0; z-index:9999; background:rgba(0,0,0,0.9); align-items:center; justify-content:center; padding:2rem; }
-        .lightbox-modal.open { display:flex; }
-        .lightbox-modal img { max-width:90vw; max-height:85vh; object-fit:contain; }
-        .lightbox-close { position:absolute; top:1.5rem; right:1.5rem; width:40px; height:40px; border:1px solid rgba(255,255,255,0.2); background:none; color:white; cursor:pointer; font-size:1.2rem; display:flex; align-items:center; justify-content:center; }
-        .lightbox-nav { position:absolute; top:50%; transform:translateY(-50%); width:44px; height:44px; border:1px solid rgba(255,255,255,0.2); background:none; color:white; cursor:pointer; font-size:1.2rem; display:flex; align-items:center; justify-content:center; }
-        .lightbox-prev { left:1.5rem; } .lightbox-next { right:1.5rem; }
-        .lightbox-close:hover,.lightbox-nav:hover { border-color:var(--gold); color:var(--gold); }
-        #pwModal.open { display:flex; }
-    </style>
-</head>
-<body>
-
-    <nav id="navbar">
-        <a href="#hero"><img src="asset/typologo_main.png" alt="Prosper Snap" class="nav-logo" style="height:36px; object-fit:contain;" onerror="this.style.display='none'; this.nextSibling.style.display='block'"><span style="display:none; font-family:'Cormorant Garamond',serif; font-size:1.1rem; letter-spacing:0.2em; color:var(--text-dark);">PROSPER SNAP</span></a>
-        <ul class="nav-links" id="navLinks">
-            <li><a href="#about" onclick="closeNav()">About</a></li>
-            <li><a href="#gallery" onclick="closeNav()">Gallery</a></li>
-            <li><a href="#packages" onclick="closeNav()">Pricing</a></li>
-            <li><a href="#process" onclick="closeNav()">Process</a></li>
-            <li><a href="#notice" onclick="closeNav()">Notice</a></li>
-            <li><a href="#contact" onclick="closeNav()">Contact</a></li>
-        </ul>
-        <div class="nav-mobile-toggle" id="navToggle" onclick="toggleNav()"><span></span><span></span><span></span></div>
-    </nav>
-
-    <section class="hero" id="hero">
-        <div class="hero-deco-top"></div>
-        <div class="hero-content">
-            <div class="hero-ornament">
-                <div class="hero-ornament-line"></div>
-                <div class="hero-ornament-diamond"></div>
-                <div class="hero-ornament-line"></div>
-            </div>
-            <h1 class="hero-title" style="font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:400; font-size:clamp(1.4rem,4.5vw,3.8rem); letter-spacing:0.02em; line-height:1.2; white-space:nowrap;">All your perfect moments</h1>
-            <p class="hero-subtitle">Premium Wedding Snap Photography</p>
-            <p class="hero-desc">두 분의 이야기를 자연스럽고 감성적인 시선으로 담아내는<br>프리미엄 웨딩 스냅 스튜디오입니다.</p>
-            <div class="hero-cta-group">
-                <a href="#gallery" class="btn btn-gold">갤러리 보기</a>
-                <a href="https://pf.kakao.com/_GxnGIX" target="_blank" class="btn btn-outline-dark">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.48 3 2 6.58 2 10.94c0 2.8 1.86 5.27 4.66 6.66-.15.56-.96 3.6-.99 3.83 0 0-.02.16.08.22.1.06.22.03.22.03.29-.04 3.37-2.2 3.9-2.57.7.1 1.41.15 2.13.15 5.52 0 10-3.58 10-7.94S17.52 3 12 3z"/></svg>
-                    카카오톡 상담하기
-                </a>
-            </div>
-        </div>
-        <div class="hero-scroll"><span>Scroll</span><div class="scroll-line"></div></div>
-    </section>
-
-    <div class="section-alt" id="about">
-        <div class="section-inner">
-            <div class="section-header reveal">
-                <span class="section-label">About Us</span>
-                <h2 class="section-title">프로스퍼 스냅을 소개합니다</h2>
-                <div class="section-ornament"><div class="section-ornament-line"></div><div class="section-ornament-dot"></div><div class="section-ornament-line"></div></div>
-            </div>
-            <div class="about-wrapper">
-                <div class="about-visual reveal">
-                    <div class="about-photo-frame no-image" id="aboutPhotoFrame">
-                        <img src="asset/about.jpg" alt="Prosper Snap 작가" style="display:none" id="aboutImg" onload="this.style.display='block'; this.parentElement.classList.remove('no-image')">
-                        <div class="gallery-placeholder-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div>
-                    </div>
-                    <div class="about-accent-frame"></div>
-                </div>
-                <div class="about-text reveal" style="transition-delay:0.15s;">
-                    <h3>한 순간의 감동을,<br>평생의 기억으로 남겨드립니다.</h3>
-                    <p>프로스퍼 스냅은 웨딩의 모든 순간을 자연스럽고 감성적으로 담아내는 프리미엄 스냅 스튜디오입니다. 연출보다는 순간, 형식보다는 감정에 집중하여 두 분만의 이야기를 사진으로 기록합니다.</p>
-                    <p>야외 스냅부터 본식 DVD까지, 하루 전체를 함께하며 소중한 날의 모든 표정과 분위기를 담아드립니다.</p>
-                    <div style="margin-top:2.5rem; display:flex; flex-direction:column; gap:0.9rem;">
-                        <div style="display:flex; align-items:flex-start; gap:0.75rem; padding:0.9rem 1rem; background:var(--cream); border-left:2px solid var(--border);">
-                            <div style="flex-shrink:0; margin-top:3px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.8"><polyline points="20 6 9 17 4 12"/></svg></div>
-                            <div style="font-size:0.85rem; color:var(--text-body); line-height:1.6; font-weight:300;"><strong style="color:var(--text-dark); font-weight:500;">컬러 & 세밀 보정</strong> — 색감 보정은 물론 얼굴, 몸매, 의상 등 세밀한 보정까지 제공합니다.</div>
-                        </div>
-                        <div style="display:flex; align-items:flex-start; gap:0.75rem; padding:0.9rem 1rem; background:var(--cream); border-left:2px solid var(--border);">
-                            <div style="flex-shrink:0; margin-top:3px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.8"><polyline points="20 6 9 17 4 12"/></svg></div>
-                            <div style="font-size:0.85rem; color:var(--text-body); line-height:1.6; font-weight:300;"><strong style="color:var(--text-dark); font-weight:500;">원본 데이터 기본 제공</strong> — 모든 패키지에 촬영 원본 파일을 함께 전달해드립니다.</div>
-                        </div>
-                        <div style="display:flex; align-items:flex-start; gap:0.75rem; padding:0.9rem 1rem; background:var(--cream); border-left:2px solid var(--border);">
-                            <div style="flex-shrink:0; margin-top:3px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.8"><polyline points="20 6 9 17 4 12"/></svg></div>
-                            <div style="font-size:0.85rem; color:var(--text-body); line-height:1.6; font-weight:300;"><strong style="color:var(--text-dark); font-weight:500;">온라인 전달</strong> — 별도 USB 없이 링크를 통해 간편하게 수령하실 수 있습니다.</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+<div class="hx">
+  <img data-slot="0" alt="창가에서 입맞추는 신랑 신부">
+  <header><span class="logo">프로스퍼 스냅</span><nav><a href="#photos">사진</a><a href="#packages">패키지</a><a href="#calc">금액 계산</a><a href="#steps">진행 순서</a><a href="#faq">자주 묻는 질문</a></nav><a class="btn kakao" href="https://pf.kakao.com/_GxnGIX">카카오톡 상담</a><a class="btn primary" href="booking.html">예약 신청</a></header>
+  <div class="in">
+    <div>
+      <h1>평생 한 번의 날을,<br>평생 꺼내 볼 사진으로.</h1>
+      <p class="lead">서울·수도권 야외 웨딩 스냅. 그날의 공기까지 담아 정성껏 보정하고, 원본도 전부 드려요.</p>
+      <div class="trust"><span><b>원본 전체</b> 제공</span><span>보정본 <b>4~6주</b> 안에 전달</span><span>촬영 <b>7일 전</b>까지 일정 변경</span></div>
     </div>
-
-    <section id="gallery" style="max-width:1400px; padding:6rem 1.5rem;">
-        <div class="section-header reveal">
-            <span class="section-label">Portfolio</span>
-            <h2 class="section-title">Gallery</h2>
-            <div class="section-ornament"><div class="section-ornament-line"></div><div class="section-ornament-dot"></div><div class="section-ornament-line"></div></div>
-        </div>
-        <div id="galleryOuter">
-            <div id="galleryWrap">
-                <div id="galleryGrid" class="reveal" style="transition-delay:0.1s;"></div>
-            </div>
-        </div>
-    </section>
-
-    <div class="section-alt" id="packages">
-        <div class="section-inner">
-            <div class="section-header reveal">
-                <span class="section-label">Pricing &amp; Packages</span>
-                <h2 class="section-title">상품 안내</h2>
-                <div class="section-ornament"><div class="section-ornament-line"></div><div class="section-ornament-dot"></div><div class="section-ornament-line"></div></div>
-            </div>
-            <div class="packages-grid">
-                <div class="package-card reveal">
-                    <span class="package-tier">Standard</span>
-                    <h3 class="package-name">웨딩 스냅</h3>
-                    <div class="package-price">350,000<span class="won">원</span></div>
-                    <div class="package-divider"></div>
-                    <p class="package-scope">2시간 · 1장소</p>
-                    <ul class="package-features">
-                        <li>색감 보정 + 세밀 보정 12장 제공<br><span style="font-size:0.75rem; color:var(--text-faint);">얼굴·몸매·의상 등 세밀 보정 포함</span></li>
-                        <li>촬영 원본 전체 제공</li>
-                    </ul>
-                    <div class="package-cta"><a href="https://pf.kakao.com/_GxnGIX" target="_blank" class="btn btn-outline-dark" style="font-size:0.75rem; width:100%; justify-content:center;">문의하기</a></div>
-                </div>
-                <div class="package-card reveal" style="transition-delay:0.1s;">
-                    <span class="package-tier">Deluxe</span>
-                    <h3 class="package-name">웨딩 스냅</h3>
-                    <div class="package-price">620,000<span class="won">원</span></div>
-                    <div class="package-divider"></div>
-                    <p class="package-scope">4시간 · 2장소</p>
-                    <ul class="package-features">
-                        <li>색감 보정 + 세밀 보정 18장 제공<br><span style="font-size:0.75rem; color:var(--text-faint);">얼굴·몸매·의상 등 세밀 보정 포함</span></li>
-                        <li>촬영 원본 전체 제공</li>
-                    </ul>
-                    <div class="package-cta"><a href="https://pf.kakao.com/_GxnGIX" target="_blank" class="btn btn-outline-dark" style="font-size:0.75rem; width:100%; justify-content:center;">문의하기</a></div>
-                </div>
-                <div class="package-card featured reveal" style="transition-delay:0.2s;">
-                    <div class="package-badge">BEST</div>
-                    <span class="package-tier">Premium</span>
-                    <h3 class="package-name">웨딩 스냅</h3>
-                    <div class="package-price">750,000<span class="won">원</span></div>
-                    <div class="package-divider"></div>
-                    <p class="package-scope">6시간 · 3장소</p>
-                    <ul class="package-features">
-                        <li>색감 보정 + 세밀 보정 25장 제공<br><span style="font-size:0.75rem; color:var(--text-faint);">얼굴·몸매·의상 등 세밀 보정 포함</span></li>
-                        <li>촬영 원본 전체 제공</li>
-                    </ul>
-                    <div class="package-cta"><a href="https://pf.kakao.com/_GxnGIX" target="_blank" class="btn btn-gold" style="font-size:0.75rem; width:100%; justify-content:center;">문의하기</a></div>
-                </div>
-            </div>
-
-            <div style="margin-top:5rem;">
-                <div class="section-header reveal">
-                    <span class="section-label">Add-on Options</span>
-                    <h2 class="section-title" style="font-size:clamp(1.4rem,2.5vw,1.8rem);">추가 옵션</h2>
-                    <div class="section-ornament"><div class="section-ornament-line"></div><div class="section-ornament-dot"></div><div class="section-ornament-line"></div></div>
-                </div>
-                <div style="display:flex; flex-direction:column; gap:2rem;">
-                    <div class="addon-card reveal">
-                        <div class="addon-card-video">
-                            <video src="asset/addon/drone.mp4" muted loop playsinline class="addon-video" poster="asset/addon/drone_thumb.jpg"></video>
-                        </div>
-                        <div class="addon-card-body">
-                            <div class="addon-card-top"><div><div class="addon-card-name">드론 촬영</div><div class="addon-card-price">+ 200,000<span style="font-size:0.75rem; font-family:'Noto Sans KR',sans-serif; font-weight:300;">원</span></div></div></div>
-                            <p class="addon-card-desc">하늘에서 바라본 두 분의 모습을 고화질 드론으로 담아드립니다. 특별한 날을 더욱 풍성하게 기록하는 프리미엄 옵션입니다.</p>
-                            <div class="addon-card-notice"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>기상 및 비행 승인 여부에 따라 촬영이 불가할 수 있습니다.</div>
-                        </div>
-                    </div>
-                    <div class="addon-card reveal" style="transition-delay:0.05s;">
-                        <div class="addon-card-video">
-                            <video src="asset/addon/teaser.mp4" muted loop playsinline class="addon-video" poster="asset/addon/teaser_thumb.jpg"></video>
-                        </div>
-                        <div class="addon-card-body">
-                            <div class="addon-card-top"><div><div class="addon-card-name">Wedding Teaser Film</div><div class="addon-card-price">+ 150,000<span style="font-size:0.75rem; font-family:'Noto Sans KR',sans-serif; font-weight:300;">원</span></div></div></div>
-                            <p class="addon-card-desc">결혼 소식을 인스타 스토리나 피드로 알려보세요. 감성적인 세로 영상으로 제작되는 결혼식 티저 필름으로, 소중한 순간을 더 많은 사람과 나눌 수 있습니다.</p>
-                        </div>
-                    </div>
-                    <div class="addon-card reveal" style="transition-delay:0.1s;">
-                        <div class="addon-card-video">
-                            <video src="asset/addon/dvd.mp4" muted loop playsinline class="addon-video" poster="asset/addon/dvd_thumb.jpg"></video>
-                        </div>
-                        <div class="addon-card-body">
-                            <div class="addon-card-top"><div><div class="addon-card-name">본식 DVD</div><div class="addon-card-price">+ 580,000<span style="font-size:0.75rem; font-family:'Noto Sans KR',sans-serif; font-weight:300;">원</span></div></div></div>
-                            <p class="addon-card-desc">식전 1시간부터 원판 촬영까지, 본식의 모든 순간을 1인 2캠으로 빠짐없이 기록합니다. 하이라이트 영상을 포함하여 제공해드립니다.</p>
-                            <div class="addon-card-notice"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>Deluxe 이상 패키지와 함께 진행 시 420,000원에 이용 가능합니다.</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <div class="card">
+      <span class="orn">Reservation</span>
+      <h2>원하는 촬영 날짜와 장소를<br>알려 주세요</h2>
+      <dl>
+        <div><dt>촬영</dt><dd>서울·수도권 야외 스팟<small>그 밖의 지역은 출장비가 더해져요</small></dd></div>
+        <div><dt>예약</dt><dd>신청서 작성 → 일정 확인 → 예약금 입금</dd></div>
+        <div><dt>확정</dt><dd>입금 확인 후 카카오톡으로 알려 드려요</dd></div>
+      </dl>
+      <a class="btn primary" href="booking.html">예약 신청하기</a>
+      <a class="btn kakao" href="https://pf.kakao.com/_GxnGIX">카카오톡으로 먼저 물어보기</a>
     </div>
+  </div>
+</div>
 
-    <section id="process">
-        <div class="section-header reveal">
-            <span class="section-label">How It Works</span>
-            <h2 class="section-title">촬영 진행 과정</h2>
-            <div class="section-ornament"><div class="section-ornament-line"></div><div class="section-ornament-dot"></div><div class="section-ornament-line"></div></div>
-        </div>
-        <div class="process-steps reveal" style="transition-delay:0.1s;">
-            <div class="process-step"><div class="step-number">01</div><div class="step-title">카카오톡 문의</div><div class="step-desc">원하는 날짜·장소·패키지를 카카오톡으로 편하게 알려주세요.</div></div>
-            <div class="process-step"><div class="step-number">02</div><div class="step-title">상담 & 예약</div><div class="step-desc">컨셉·분위기·의상 등 세부 내용을 함께 조율하고 날짜를 확정합니다.</div></div>
-            <div class="process-step"><div class="step-number">03</div><div class="step-title">촬영 당일</div><div class="step-desc">자연스러운 분위기 속에서 두 분만의 특별한 순간을 담아드립니다.</div></div>
-            <div class="process-step"><div class="step-number">04</div><div class="step-title">사진 전달</div><div class="step-desc">촬영 후 4~6주 내 보정 완료 사진을 온라인으로 전달드립니다.</div></div>
-        </div>
-    </section>
+<section id="photos"><div class="wrap">
+  <h2 class="h2">사진부터 천천히 보세요</h2>
+  <p class="sub">실제 촬영한 커플들의 사진이에요. 포즈보다 그날의 표정을 남기는 데 집중합니다.</p>
+  <div class="gal">
+    <div class="g1"><img data-slot="1" alt=""></div><div class="g2"><img data-slot="2" alt=""></div><div class="g3"><img data-slot="3" alt=""></div><div class="g4"><img data-slot="4" alt=""></div><div class="g5"><img data-slot="5" alt=""></div><div class="g6"><img src="asset/addon/drone_thumb.jpg" alt=""></div>
+  </div>
+</div></section>
 
-    <div class="section-alt" id="notice">
-        <div class="section-inner">
-            <div class="section-header reveal">
-                <span class="section-label">Important Notice</span>
-                <h2 class="section-title">확인사항</h2>
-                <div class="section-ornament"><div class="section-ornament-line"></div><div class="section-ornament-dot"></div><div class="section-ornament-line"></div></div>
-            </div>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; max-width:860px; margin:0 auto;" class="reveal notice-grid">
-                <div class="notice-item"><div class="notice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg></div><div><div class="notice-title">소품 및 의상 준비</div><div class="notice-body">촬영에 사용되는 소품과 의상은 고객님이 직접 준비해주셔야 합니다. 컨셉에 맞는 아이템을 미리 상담 후 준비해주시면 더욱 만족스러운 결과물을 얻으실 수 있습니다.</div></div></div>
-                <div class="notice-item"><div class="notice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><div class="notice-title">촬영 지역 안내</div><div class="notice-body">서울 및 수도권 이외 지역 촬영의 경우 교통비 등 추가 비용이 발생할 수 있습니다. 사전에 반드시 협의가 필요하오니 문의 시 촬영 장소를 함께 알려주세요.</div></div></div>
-                <div class="notice-item"><div class="notice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div><div class="notice-title">예약 및 일정 변경</div><div class="notice-body">예약 확정 후 촬영 7일 전까지는 일정 변경이 가능합니다. 그 이후 변경 또는 취소는 예약금 환불이 어려울 수 있으니 일정 확정 전 충분히 검토해주세요.</div></div></div>
-                <div class="notice-item"><div class="notice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div><div class="notice-title">결과물 납기</div><div class="notice-body">보정 완료된 사진은 촬영일로부터 4~6주 이내에 전달드립니다. 시즌에 따라 다소 지연될 수 있으며, 진행 상황은 카카오톡으로 안내드립니다.</div></div></div>
-            </div>
-            <div style="margin-top:4rem;">
-                <div class="section-header reveal">
-                    <span class="section-label">Benefits</span>
-                    <h2 class="section-title" style="font-size:clamp(1.4rem,2.5vw,1.8rem);">할인 혜택</h2>
-                    <p style="font-size:0.82rem; color:var(--text-light); margin-top:0.75rem; font-weight:300;">모든 혜택은 중복 적용 가능합니다.</p>
-                    <div class="section-ornament"><div class="section-ornament-line"></div><div class="section-ornament-dot"></div><div class="section-ornament-line"></div></div>
-                </div>
-                <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:0.85rem; max-width:860px; margin:0 auto;" class="reveal discount-grid">
-                    <div class="discount-item"><div class="discount-amount">30,000원 페이백</div><div class="discount-label">지인 소개</div><div class="discount-body">소개해주신 분이 예약 확정 시 소개하신 분께 3만원을 페이백해드립니다. 횟수 제한 없이 적용됩니다.</div></div>
-                    <div class="discount-item"><div class="discount-amount">50,000원 할인</div><div class="discount-label">포트폴리오 동의</div><div class="discount-body">촬영 결과물의 포트폴리오 활용에 동의해주시면 5만원을 할인해드립니다.</div></div>
-                    <div class="discount-item"><div class="discount-amount">30,000원 할인</div><div class="discount-label">웨딩 카페 · 블로그 포스팅</div><div class="discount-body">웨딩 관련 카페 또는 블로그에 후기를 작성해주시면 3만원을 할인해드립니다.</div></div>
-                    <div class="discount-item"><div class="discount-amount">20,000원 할인</div><div class="discount-label">인스타그램 이벤트</div><div class="discount-body">인스타그램 팔로우 + 게시물 3개 좋아요 + 리포스트 시 2만원을 할인해드립니다.</div></div>
-                </div>
-            </div>
-        </div>
+<section id="packages" class="cmp"><div class="wrap">
+  <h2 class="h2">패키지 한눈에 비교하기</h2>
+  <p class="sub">차이는 세밀 보정 장수예요. 원본은 어느 패키지든 전부 드려요.</p>
+  <table>
+    <thead><tr><th></th><th>Standard</th><th class="col-best">Deluxe<span class="badge">가장 많이 선택</span></th><th>Premium</th></tr>
+    <tr><td></td><td class="price">350,000<small>원</small></td><td class="price col-best">620,000<small>원</small></td><td class="price">750,000<small>원</small></td></tr></thead>
+    <tbody>
+      <tr><td>세밀 보정</td><td>12장</td><td class="col-best">18장</td><td>25장</td></tr>
+      <tr><td>색감 보정</td><td>전체</td><td class="col-best">전체</td><td>전체</td></tr>
+      <tr><td>촬영 원본</td><td>전부 제공</td><td class="col-best">전부 제공</td><td>전부 제공</td></tr>
+      <tr><td>본식 DVD 추가 시</td><td>580,000원</td><td class="col-best">420,000원</td><td>420,000원</td></tr>
+      <tr><td></td><td><a class="btn ghost" href="booking.html?pick=Standard">Standard 예약</a></td><td class="col-best"><a class="btn primary" href="booking.html?pick=Deluxe">Deluxe 예약</a></td><td><a class="btn ghost" href="booking.html?pick=Premium">Premium 예약</a></td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+
+<section id="calc"><div class="wrap">
+  <h2 class="h2">우리 예약, 얼마일까요?</h2>
+  <p class="sub">골라 보시면 바로 계산돼요. 이 내용 그대로 예약 신청서에 담겨요.</p>
+  <div class="calc">
+    <div>
+      <fieldset><legend>패키지</legend><div class="opts">
+        <label class="opt"><input type="radio" name="p" value="350000" data-n="Standard"><b>Standard</b><span>350,000원 · 보정 12장</span></label>
+        <label class="opt"><input type="radio" name="p" value="620000" data-n="Deluxe" checked><b>Deluxe</b><span>620,000원 · 보정 18장</span></label>
+        <label class="opt"><input type="radio" name="p" value="750000" data-n="Premium"><b>Premium</b><span>750,000원 · 보정 25장</span></label>
+      </div></fieldset>
+      <fieldset><legend>추가 옵션</legend><div class="opts">
+        <label class="opt"><input type="checkbox" class="a" value="200000" data-n="드론 촬영" checked><b>드론 촬영</b><span>+200,000원</span></label>
+        <label class="opt"><input type="checkbox" class="a" value="150000" data-n="티저 필름"><b>티저 필름</b><span>+150,000원</span></label>
+        <label class="opt"><input type="checkbox" class="a" id="dvd" value="580000" data-n="본식 DVD"><b>본식 DVD</b><span id="dvdp">+420,000원 (Deluxe 이상)</span></label>
+      </div></fieldset>
+      <fieldset><legend>받을 수 있는 할인</legend><div class="opts two">
+        <label class="opt"><input type="checkbox" class="d" value="50000" data-n="포트폴리오 동의" checked><b>포트폴리오 활용 동의</b><span>-50,000원</span></label>
+        <label class="opt"><input type="checkbox" class="d" value="30000" data-n="카페·블로그 후기"><b>카페·블로그 후기 작성</b><span>-30,000원</span></label>
+        <label class="opt"><input type="checkbox" class="d" value="20000" data-n="인스타그램 이벤트"><b>인스타그램 이벤트 참여</b><span>-20,000원</span></label>
+      </div></fieldset>
     </div>
+    <aside class="sum" aria-live="polite"><h3>예상 금액</h3><ul id="lines"></ul><div class="tot"><span>합계</span><strong id="tot">0원</strong></div><a class="btn primary" id="calcGo" href="booking.html">이 구성으로 예약 신청</a><p>서울·수도권 밖 촬영은 출장비가 더해져요.</p></aside>
+  </div>
+</div></section>
 
-    <section id="contact">
-        <div class="section-header reveal">
-            <span class="section-label">Contact &amp; Booking</span>
-            <h2 class="section-title">예약 문의</h2>
-            <div class="section-ornament"><div class="section-ornament-line"></div><div class="section-ornament-dot"></div><div class="section-ornament-line"></div></div>
-        </div>
-        <div class="contact-card reveal" style="transition-delay:0.1s;">
-            <div class="contact-icon-wrap"><svg viewBox="0 0 24 24"><path d="M12 3C6.48 3 2 6.58 2 10.94c0 2.8 1.86 5.27 4.66 6.66-.15.56-.96 3.6-.99 3.83 0 0-.02.16.08.22.1.06.22.03.22.03.29-.04 3.37-2.2 3.9-2.57.7.1 1.41.15 2.13.15 5.52 0 10-3.58 10-7.94S17.52 3 12 3z"/></svg></div>
-            <h3>소중한 날을 함께<br>준비하겠습니다.</h3>
-            <p>촬영일 <strong>1~2개월 전</strong> 예약을 권장드립니다.<br>아래 카카오톡 채널로 편하게 문의해 주세요.</p>
-            <a href="https://pf.kakao.com/_GxnGIX" target="_blank" class="kakao-btn">
-                <svg viewBox="0 0 24 24"><path d="M12 3C6.48 3 2 6.58 2 10.94c0 2.8 1.86 5.27 4.66 6.66-.15.56-.96 3.6-.99 3.83 0 0-.02.16.08.22.1.06.22.03.22.03.29-.04 3.37-2.2 3.9-2.57.7.1 1.41.15 2.13.15 5.52 0 10-3.58 10-7.94S17.52 3 12 3z"/></svg>
-                카카오톡으로 상담하기
-            </a>
-            <div class="contact-social">
-                <a href="https://www.instagram.com/prosper_snap?igsh=MXM1Ym1mNWdjc3drbg%3D%3D&utm_source=qr" target="_blank" class="social-link" aria-label="Instagram">
-                    <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
-                </a>
-            </div>
-        </div>
-    </section>
+<section id="steps" class="cmp"><div class="wrap">
+  <h2 class="h2">예약부터 사진을 받기까지</h2>
+  <ol class="steps">
+    <li><h3>예약 신청</h3><p>날짜, 장소, 패키지를 적어 보내 주세요.</p></li>
+    <li><h3>예약금 입금</h3><p>입금이 확인되면 카카오톡으로 예약 확정을 보내 드려요.</p></li>
+    <li><h3>촬영</h3><p>당일엔 편하게 계시면 돼요. 동선은 저희가 챙길게요.</p></li>
+    <li><h3>사진 전달</h3><p>보정본은 4~6주 안에 온라인으로 전달해요.</p></li>
+  </ol>
+</div></section>
 
-    <footer>
-        <img src="asset/typologo_main.png" alt="PROSPER SNAP" class="footer-logo" onerror="this.style.display='none'">
-        <p class="footer-text">&copy; 2025 PROSPER SNAP. All Rights Reserved.</p>
-    </footer>
+<section id="faq"><div class="wrap faq">
+  <div><h2 class="h2">자주 묻는 질문</h2><p class="sub">더 궁금한 건 카카오톡으로 물어보세요.</p></div>
+  <div>
+    <details open><summary>서울 밖에서도 촬영하나요?</summary><p>네. 서울·수도권 밖에서 촬영하면 출장비가 더해져요. 문의하실 때 촬영 장소를 함께 알려 주세요.</p></details>
+    <details><summary>예약 후 날짜를 바꿀 수 있나요?</summary><p>예약 확정 후 촬영 7일 전까지는 변경할 수 있어요. 그 이후 변경이나 취소는 예약금 환불이 어려울 수 있어요.</p></details>
+    <details><summary>사진은 언제 받나요?</summary><p>촬영일로부터 4~6주 안에 보정본을 전달해요. 진행 상황은 카카오톡으로 알려 드려요.</p></details>
+    <details><summary>드론은 언제든 띄울 수 있나요?</summary><p>날씨와 비행 승인 여부에 따라 촬영이 어려울 수 있어요.</p></details>
+    <div class="disc"><div><b>3만 원 페이백</b><span>지인을 소개해 주시면</span></div><div><b>5만 원 할인</b><span>포트폴리오 활용 동의</span></div><div><b>3만 원 할인</b><span>카페·블로그 후기</span></div><div><b>2만 원 할인</b><span>인스타그램 이벤트</span></div></div>
+  </div>
+</div></section>
 
-    <div class="lightbox-modal" id="lightboxModal">
-        <button class="lightbox-close" onclick="closeLightbox()">✕</button>
-        <button class="lightbox-nav lightbox-prev" onclick="lightboxNav(-1)">&#8592;</button>
-        <img id="lightboxImg" src="" alt="">
-        <button class="lightbox-nav lightbox-next" onclick="lightboxNav(1)">&#8594;</button>
-    </div>
+<section class="end"><div class="wrap">
+  <h2 class="h2">그날, 저희가 곁에 있을게요</h2>
+  <p class="sub" style="margin:10px auto 0">촬영일 1~2개월 전에 예약하시면 원하는 날짜를 잡기 좋아요.</p>
+  <div class="row"><a class="btn kakao" href="https://pf.kakao.com/_GxnGIX">카카오톡으로 먼저 물어보기</a><a class="btn primary" href="booking.html">예약 신청하기</a></div>
+</div></section>
+<footer>프로스퍼 스냅 · wedding.prosperproduction.com · 카카오톡 채널 프로스퍼 스냅</footer>
+<div class="bar"><a class="btn kakao" href="https://pf.kakao.com/_GxnGIX">상담</a><a class="btn primary" href="booking.html">예약 신청</a></div>
 
-    <div id="pwModal" style="position:fixed; inset:0; z-index:9999; background:rgba(0,0,0,0.6); backdrop-filter:blur(6px); align-items:center; justify-content:center; display:none;">
-        <div style="background:var(--ivory); padding:2.5rem 2.5rem 2rem; border:1px solid var(--border); min-width:320px; text-align:center; box-shadow:0 20px 60px rgba(0,0,0,0.2);">
-            <div style="font-family:'Cormorant Garamond',serif; font-size:0.7rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--gold); margin-bottom:1rem;">Admin Access</div>
-            <h3 style="font-family:'Noto Serif KR',serif; font-size:1.1rem; font-weight:400; color:var(--text-dark); margin-bottom:1.75rem;">비밀번호를 입력해주세요</h3>
-            <input id="pwInput" type="password" placeholder="Password" style="width:100%; padding:0.75rem 1rem; border:1px solid var(--border-light); background:var(--cream); font-size:0.9rem; outline:none; font-family:'Noto Sans KR',sans-serif; color:var(--text-dark); letter-spacing:0.1em; transition:border 0.2s;" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--border-light)'">
-            <div id="pwError" style="display:none; font-size:0.75rem; color:#c0392b; margin-top:0.6rem; letter-spacing:0.03em;">비밀번호가 올바르지 않습니다.</div>
-            <div style="display:flex; gap:0.75rem; margin-top:1.5rem;">
-                <button onclick="closePwModal()" style="flex:1; padding:0.75rem; background:transparent; border:1px solid var(--border-light); color:var(--text-light); font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase; cursor:pointer; font-family:'Noto Sans KR',sans-serif; transition:all 0.2s;" onmouseover="this.style.borderColor='var(--gold)';this.style.color='var(--gold)'" onmouseout="this.style.borderColor='var(--border-light)';this.style.color='var(--text-light)'">취소</button>
-                <button onclick="submitPassword()" style="flex:1; padding:0.75rem; background:var(--gold); border:none; color:#fff; font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase; cursor:pointer; font-family:'Noto Sans KR',sans-serif; transition:background 0.2s;" onmouseover="this.style.background='var(--gold-light)'" onmouseout="this.style.background='var(--gold)'">확인</button>
-            </div>
-        </div>
-    </div>
-
-    <div class="admin-bar">
-        <span class="admin-bar-label">⚙ Admin Mode</span>
-        <span class="admin-bar-note">각 슬롯에 이미지를 <strong style="color:var(--gold-light);">드래그앤드롭</strong>하거나, 마우스 올려 경로·레이아웃 수정</span>
-        <button class="admin-export-btn" onclick="exportConfig()">gallery-config.js 다운로드</button>
-    </div>
-
-
-    <script src="gallery-config.js"></script>
-
-    <script>
-    let currentLightboxIndex = 0;
-
-    function buildGallery() {
-        const grid = document.getElementById('galleryGrid');
-        grid.innerHTML = '';
-        GALLERY_PHOTOS.forEach((photo, i) => {
-            const item = document.createElement('div');
-            item.className = 'gallery-item';
-            item.dataset.layout = photo.layout;
-
-            const img = document.createElement('img');
-            img.src = photo.src; img.alt = photo.alt || ''; img.loading = 'lazy';
-            img.onerror = function() {
-                item.classList.add('no-image'); this.style.display = 'none';
-                const icon = document.createElement('div'); icon.className = 'gallery-placeholder-icon';
-                icon.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>`;
-                const path = document.createElement('div'); path.className = 'gallery-placeholder-path'; path.textContent = photo.src;
-                item.appendChild(icon); item.appendChild(path);
-            };
-            img.onload = function() { item.classList.remove('no-image'); };
-            item.appendChild(img);
-
-            const overlay = document.createElement('div'); overlay.className = 'gallery-overlay';
-            item.appendChild(overlay);
-
-            const isAdminMode = document.body.classList.contains('admin-mode');
-
-            if (!isAdminMode) {
-                item.addEventListener('click', () => openLightbox(i));
-            } else {
-                const editOv = document.createElement('div');
-                editOv.className = 'gallery-edit-overlay';
-                editOv.innerHTML = `
-                    <div class="edit-item-index">#${i+1}</div>
-                    <div class="edit-overlay-title">사진 설정</div>
-                    <div class="edit-field-label">파일 경로</div>
-                    <input class="edit-path-input" type="text" value="${photo.src}" placeholder="asset/gallery/01.jpg">
-                    <div class="edit-field-label">레이아웃</div>
-                    <select class="edit-layout-select">
-                        <option value="square"  ${photo.layout==='square' ?'selected':''}>square — 기본 (1×1)</option>
-                        <option value="tall"    ${photo.layout==='tall'   ?'selected':''}>tall — 세로형 (1×2)</option>
-                        <option value="wide"    ${photo.layout==='wide'   ?'selected':''}>wide — 가로형 (2×1)</option>
-                        <option value="feature" ${photo.layout==='feature'?'selected':''}>feature — 크게 (2×2)</option>
-                    </select>
-                    <button class="edit-apply-btn" onclick="applyEdit(${i}, this)">적용</button>
-                `;
-                item.appendChild(editOv);
-                editOv.addEventListener('click', e => e.stopPropagation());
-                setupDragDrop(item, i);
-            }
-
-            grid.appendChild(item);
-        });
-    }
-
-    function applyEdit(idx, btn) {
-        const c = btn.closest('.gallery-edit-overlay');
-        GALLERY_PHOTOS[idx].src = c.querySelector('.edit-path-input').value.trim();
-        GALLERY_PHOTOS[idx].layout = c.querySelector('.edit-layout-select').value;
-        buildGallery();
-    }
-
-    /* Lightbox */
-    function openLightbox(idx) {
-        currentLightboxIndex = idx;
-        document.getElementById('lightboxImg').src = GALLERY_PHOTOS[idx].src;
-        document.getElementById('lightboxModal').classList.add('open');
-        document.body.style.overflow = 'hidden';
-    }
-    function closeLightbox() { document.getElementById('lightboxModal').classList.remove('open'); document.body.style.overflow = ''; }
-    function lightboxNav(dir) {
-        let next = currentLightboxIndex + dir;
-        if (next < 0) next = GALLERY_PHOTOS.length - 1;
-        if (next >= GALLERY_PHOTOS.length) next = 0;
-        openLightbox(next);
-    }
-    document.getElementById('lightboxModal').addEventListener('click', function(e) { if (e.target === this) closeLightbox(); });
-    document.addEventListener('keydown', e => {
-        if (document.getElementById('lightboxModal').classList.contains('open')) {
-            if (e.key === 'ArrowLeft') lightboxNav(-1);
-            if (e.key === 'ArrowRight') lightboxNav(1);
-            if (e.key === 'Escape') closeLightbox();
-        }
-    });
-
-    /* Nav */
-    const navbar = document.getElementById('navbar');
-    window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 60));
-    function toggleNav() { document.getElementById('navLinks').classList.toggle('open'); }
-    function closeNav() { document.getElementById('navLinks').classList.remove('open'); }
-
-    /* Reveal */
-    const ro = new IntersectionObserver(entries => {
-        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); ro.unobserve(e.target); } });
-    }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
-    document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
-
-    /* Smooth scroll */
-    document.querySelectorAll('a[href^="#"]').forEach(a => {
-        a.addEventListener('click', function(e) {
-            if (this.getAttribute('href') === '#') return;
-            e.preventDefault();
-            const t = document.querySelector(this.getAttribute('href'));
-            if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        });
-    });
-
-    /* Admin — style.display 직접 제어 (classList 방식 버림) */
-    const ADMIN_PASSWORD = 'prosper2025';
-
-    function showPwModal() {
-        const m = document.getElementById('pwModal');
-        m.style.cssText = 'display:flex !important; position:fixed; inset:0; z-index:9999; background:rgba(0,0,0,0.6); backdrop-filter:blur(6px); align-items:center; justify-content:center;';
-        setTimeout(() => { try { document.getElementById('pwInput').focus(); } catch(e){} }, 100);
-    }
-    function hidePwModal() {
-        document.getElementById('pwModal').style.display = 'none';
-        try { document.getElementById('pwInput').value = ''; } catch(e){}
-        try { document.getElementById('pwError').style.display = 'none'; } catch(e){}
-    }
-    function toggleAdminMode() {
-        if (document.body.classList.contains('admin-mode')) {
-            document.body.classList.remove('admin-mode'); buildGallery();
-        } else { showPwModal(); }
-    }
-    function submitPassword() {
-        const input = document.getElementById('pwInput'), msg = document.getElementById('pwError');
-        if (input.value === ADMIN_PASSWORD) {
-            hidePwModal();
-            document.body.classList.add('admin-mode'); buildGallery();
-        } else { msg.style.display = 'block'; input.value = ''; input.focus(); }
-    }
-    function closePwModal() { hidePwModal(); }
-
-    document.addEventListener('keydown', e => {
-        const m = document.getElementById('pwModal');
-        if (m && m.style.display !== 'none' && m.style.display !== '') {
-            if (e.key === 'Enter') submitPassword();
-            if (e.key === 'Escape') hidePwModal();
-        }
-    });
-
-    /* 이미지 리사이즈 */
-    function resizeImageFile(file, maxPx = 1920) {
-        return new Promise(resolve => {
-            const reader = new FileReader();
-            reader.onload = ev => {
-                const img = new Image();
-                img.onload = () => {
-                    let w = img.width, h = img.height;
-                    if (w <= maxPx && h <= maxPx) { resolve(ev.target.result); return; }
-                    const ratio = Math.min(maxPx/w, maxPx/h);
-                    w = Math.round(w*ratio); h = Math.round(h*ratio);
-                    const canvas = document.createElement('canvas');
-                    canvas.width = w; canvas.height = h;
-                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-                    resolve(canvas.toDataURL('image/jpeg', 0.88));
-                };
-                img.src = ev.target.result;
-            };
-            reader.readAsDataURL(file);
-        });
-    }
-
-    /* 드래그앤드롭 */
-    function setupDragDrop(item, idx) {
-        item.addEventListener('dragover', e => { e.preventDefault(); item.style.outline = '2px solid var(--gold)'; item.style.background = 'rgba(176,141,87,0.08)'; });
-        item.addEventListener('dragleave', () => { item.style.outline = ''; item.style.background = ''; });
-        item.addEventListener('drop', async e => {
-            e.preventDefault(); item.style.outline = ''; item.style.background = '';
-            const file = e.dataTransfer.files[0];
-            if (!file || !file.type.startsWith('image/')) return;
-
-            // 드롭 전에 현재 레이아웃 선택값 먼저 저장
-            const layoutSel = item.querySelector('.edit-layout-select');
-            if (layoutSel) GALLERY_PHOTOS[idx].layout = layoutSel.value;
-
-            const loadDiv = document.createElement('div');
-            loadDiv.style.cssText = 'position:absolute;inset:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;color:white;font-size:0.75rem;letter-spacing:0.1em;z-index:200;';
-            loadDiv.textContent = '처리 중...'; item.appendChild(loadDiv);
-            const dataUrl = await resizeImageFile(file, 1920);
-            GALLERY_PHOTOS[idx].src = dataUrl;
-            GALLERY_PHOTOS[idx]._isBlob = true;
-            item.removeChild(loadDiv); buildGallery();
-        });
-    }
-
-    /* Export */
-    async function exportConfig() {
-        const lines = GALLERY_PHOTOS.map((p, i) => {
-            const fname = String(i+1).padStart(2,'0') + '.jpg';
-            const src = p._isBlob ? `asset/gallery/${fname}` : p.src;
-            return `    { src: "${src}", layout: "${p.layout}", alt: "${p.alt||''}" }`;
-        }).join(',\n');
-        downloadBlob(new Blob([`// gallery-config.js\nconst GALLERY_PHOTOS = [\n${lines}\n];\n`], {type:'text/javascript'}), 'gallery-config.js');
-
-        const blobItems = GALLERY_PHOTOS.filter(p => p._isBlob);
-        for (let i = 0; i < GALLERY_PHOTOS.length; i++) {
-            const p = GALLERY_PHOTOS[i];
-            if (!p._isBlob) continue;
-            await new Promise(r => setTimeout(r, 200));
-            const fname = String(i+1).padStart(2,'0') + '.jpg';
-            downloadBlob(dataURLtoBlob(p.src), fname);
-        }
-        if (blobItems.length > 0) setTimeout(() => alert(`✅ 이미지 ${blobItems.length}개 다운로드됐어요.\n파일명이 01.jpg, 02.jpg... 순으로 저장됩니다.\nasset/gallery/ 폴더에 넣어주세요.`), 300);
-    }
-    function downloadBlob(blob, filename) { const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href=url; a.download=filename; a.click(); URL.revokeObjectURL(url); }
-    function dataURLtoBlob(dataUrl) {
-        const [header, data] = dataUrl.split(',');
-        const mime = header.match(/:(.*?);/)[1];
-        const binary = atob(data); const arr = new Uint8Array(binary.length);
-        for (let i=0; i<binary.length; i++) arr[i] = binary.charCodeAt(i);
-        return new Blob([arr], {type: mime});
-    }
-
-    /* ── 갤러리 스케일 ──
-       #galleryGrid 는 항상 912px 고정.
-       #galleryWrap 전체에 scale() 적용해서 뷰포트에 맞게 줄임.
-       #galleryOuter 높이를 scale된 높이로 맞춰서 아래 섹션이 붙게 함.
-    ── */
-    function scaleGallery() {
-        const outer = document.getElementById('galleryOuter');
-        const wrap  = document.getElementById('galleryWrap');
-        const grid  = document.getElementById('galleryGrid');
-        if (!outer || !wrap || !grid) return;
-
-        const FIXED_W = 912;
-        const available = outer.offsetWidth;
-
-        if (available <= 0) return;
-
-        const scale = Math.min(1, available / FIXED_W);
-
-        wrap.style.transformOrigin = 'top center';
-        wrap.style.transform       = `scale(${scale})`;
-        outer.style.height         = (grid.offsetHeight * scale) + 'px';
-    }
-
-    window.addEventListener('resize', scaleGallery);
-
-    /* ═══ 옵션 영상 노출 시 자동재생 ═══ */
-    const videoObserver = new IntersectionObserver((entries) => {
-        entries.forEach(e => {
-            if (e.isIntersecting) e.target.play();
-            else { e.target.pause(); e.target.currentTime = 0; }
-        });
-    }, { threshold: 0.4 });
-    document.querySelectorAll('.addon-video').forEach(v => videoObserver.observe(v));
-
-    /* ═══ Init ═══ */
-    buildGallery();
-    requestAnimationFrame(scaleGallery);
-    setTimeout(scaleGallery, 300);
-
-    /* ?admin 감지 — 모든 타이밍에서 시도 */
-    (function checkAdmin() {
-        const href = window.location.href;
-        const isAdmin = href.includes('?admin') || href.includes('&admin') ||
-                        new URLSearchParams(window.location.search).has('admin');
-        if (!isAdmin) return;
-        // 즉시, 100ms, 300ms, 600ms, 1000ms — 하나라도 성공하면 됨
-        [0, 100, 300, 600, 1000].forEach(delay => {
-            setTimeout(() => {
-                const m = document.getElementById('pwModal');
-                if (m && m.style.display !== 'flex') showPwModal();
-            }, delay);
-        });
-    })();
-    </script>
-</body>
-</html>
+<script>
+const won=n=>n.toLocaleString('ko-KR')+'원';
+function calc(){
+  const p=document.querySelector('input[name=p]:checked');const deluxeUp=+p.value>=620000;
+  const dvd=document.getElementById('dvd');dvd.value=deluxeUp?420000:580000;
+  document.getElementById('dvdp').textContent=deluxeUp?'+420,000원 (Deluxe 이상)':'+580,000원';
+  const rows=[[p.dataset.n,+p.value]];
+  document.querySelectorAll('.a:checked').forEach(i=>rows.push([i.dataset.n,+i.value]));
+  document.querySelectorAll('.d:checked').forEach(i=>rows.push([i.dataset.n,-i.value]));
+  document.getElementById('lines').innerHTML=rows.map(([n,v])=>`<li><span>${n}</span><span>${v<0?'-':''}${won(Math.abs(v))}</span></li>`).join('');
+  document.getElementById('tot').textContent=won(rows.reduce((s,[,v])=>s+v,0));
+}
+document.querySelectorAll('.calc input').forEach(i=>i.addEventListener('change',calc));calc();
+console.assert(document.getElementById('tot').textContent==='770,000원','calc check: Deluxe+드론-포트폴리오');
+function syncGo(){const q=[...document.querySelectorAll('.calc input:checked')].map(i=>i.dataset.n).join('|');document.getElementById('calcGo').href='booking.html?pick='+encodeURIComponent(q)}
+document.querySelectorAll('.calc input').forEach(i=>i.addEventListener('change',syncGo));syncGo();
+</script>
+</body></html>
